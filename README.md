@@ -72,6 +72,21 @@ des tables Grist, filtres, tri, listes de choix) et du widget clubs (fiche, tri,
 de navigation vers le tableau de bord), et verifient que les fichiers HTML
 assembles a la racine correspondent bien aux sources de `src/`.
 
+Le profil Agence du tableau de bord (voir « Profil Agence » plus bas) a ses
+propres fichiers de test :
+
+- `test/profil-agence.test.js` : reconnaissance de la personne connectee, de son
+  profil et de son agence ;
+- `test/profil-agence-enregistrement.test.js` : fiche d'une agence et ce qu'elle
+  envoie a l'enregistrement ;
+- `test/profil-agence-ajout.test.js` : ajout d'une action et fenetre « Ajout
+  impossible » ;
+- `test/profil-agence-filtres.test.js` : filtres masques ;
+- `test/profil-agence-liste-vide.test.js` : message quand l'agence n'a aucune
+  action ;
+- `test/profil-agence-relecture.test.js` : profil garde quand la relecture de la
+  personne echoue.
+
 `src/actions-dashboard/script.js` etant un script de page et non un module, il
 est evalue dans un bac a sable muni de doublures du DOM et de l'API Grist :
 voir `test/helpers/widget.js`.
@@ -107,6 +122,43 @@ URL a utiliser dans Grist :
 ```text
 https://hantaranui.github.io/grist-qpv-widget/actions-dashboard.html
 ```
+
+### Profil Agence
+
+Le tableau de bord adapte ses ecrans a un compte d'agence (profil « FT Agence »),
+rattache a une seule agence. Un utilisateur a un seul profil. Les ecrans des
+autres profils ne changent pas. Le detail (textes exacts, decisions) est dans
+`docs/ux/profil-agence.md`.
+
+Pour reconnaitre la personne connectee, le widget lit la table `Utilisateurs`
+(colonnes `Email`, `Profil` et `Agence`). L'e-mail sert seulement a reperer sa
+ligne : il n'est ni garde, ni affiche, ni ecrit dans la console. Si, en cours de
+session, la relecture de cette table echoue, le dernier profil reconnu et son
+agence sont gardes.
+
+Ce que voit et peut faire une agence :
+
+- **Liste** : les actions de son agence. Les filtres DR, DD et Agence sont
+  absents. Quand elle n'a aucune action, le tableau affiche « Aucune action pour
+  votre agence pour le moment. ».
+- **Fiche d'une action** : pas de bouton « Supprimer » ; l'agence de l'action est
+  affichee en texte, sans liste deroulante. Le bloc Financement est en lecture
+  seule (budget, « Ouvert au financement », financeurs, montants), sans
+  « + Ajouter un financeur » ni « Retirer ».
+- **Enregistrement** : ni l'agence, ni le budget, ni « Ouvert au financement »,
+  ni les financements ne sont envoyes. Si rien n'a change, rien n'est envoye.
+- **Ajout d'une action** : la fenetre rappelle l'agence en texte, et l'action
+  creee est affectee a cette agence.
+- **Fenetre « Ajout impossible »** : elle remplace le formulaire quand le compte
+  n'est rattache a aucune agence, quand la liste des clubs n'a pas pu etre
+  chargee, ou quand aucun club n'est disponible pour l'agence.
+
+A savoir :
+
+- le budget d'une action creee par une agence est saisi par un profil National,
+  Regional ou Departemental ;
+- une action creee par erreur est passee en « Annulee » par l'agence ; l'equipe
+  peut la supprimer si besoin.
 
 ## Widget clubs
 
@@ -292,18 +344,21 @@ dossier, un seul port) le temps du test regle ca.
 
 Dans la fiche d'une action, le bloc **Convention** permet de produire la
 convention entre l'agence France Travail et le club, puis de garder la version
-signee. Le detail (etats du bloc, textes exacts, decisions, mise en page du PDF)
+signee. Le detail (etats du bloc, textes exacts, decisions, mise en page ; pour
+le document Word, la section 15 remplace les passages plus anciens)
 est dans `docs/ux/convention.md`, qui fait foi ; les taches et les recettes sont
 dans `docs/backlog.md` et `docs/tests/`.
 
 ### Ce que fait la fonction
 
-- **Generer** un PDF a partir d'un modele (selon le dispositif de l'action),
-  apres avoir choisi le signataire du club parmi ses contacts et saisi le
-  representant de l'agence. Le PDF est fabrique dans le navigateur avec pdfmake,
-  charge depuis cdnjs (version figee, empreinte SRI) seulement au clic.
-- **Voir** le PDF genere, dans un nouvel onglet (adresse `blob:`, sans jeton).
-- **Re-generer** : le nouveau PDF remplace l'ancien, sans historique.
+- **Generer** un document Word (.docx) a partir d'un modele (selon le dispositif
+  de l'action), apres avoir choisi le signataire du club parmi ses contacts (ou
+  saisi un nouveau contact) et saisi le representant de l'agence. Le document est
+  fabrique dans le navigateur avec la bibliotheque docx, chargee depuis jsDelivr
+  (version figee, empreinte SRI) seulement au clic.
+- **Telecharger la convention** : enregistre le document genere sur
+  l'ordinateur (une convention generee auparavant peut etre un PDF).
+- **Re-generer** : le nouveau document remplace l'ancien, sans historique.
 - **Deposer** le fichier signe (PDF, 10 Mo au maximum), le **voir**, le
   **remplacer**. Les conventions sont imprimees et signees a la main : le widget
   ne fait pas de signature electronique.
@@ -314,14 +369,14 @@ dans `docs/backlog.md` et `docs/tests/`.
 | --- | --- | --- |
 | `Conventions` (une ligne par action) | etat du bloc, informations enregistrees | `Action`, `Modele`, `Annee`, `Signataire_club`, `Representant_agence`, `Fonction_representant` ; puis `PDF_genere` + `Date_generation`, et `PDF_signe` + `Date_depot` (chaque paire en une seule requete). Jamais `DR` ni `DD` (formules des regles d'acces) |
 | `Modeles_convention` | texte du modele (`Contenu`), `Avec_annee`, `Actif`, `Logo`, `Logo_partenaire` (pieces jointes) | jamais |
-| `Contacts` | signataire du club (prenom, nom, fonction) | jamais |
+| `Contacts` | signataire du club (prenom, nom, fonction) | creation d'un nouveau contact depuis la fenetre Convention (`Club`, `Nom`, `Prenom`, `Email`, `Fonction`) ; aucune modification ni suppression |
 | `Agences` | adresse, `Siret` | jamais |
 
 Les informations passent par `grist.docApi.applyUserActions`. Les fichiers
-(PDF genere, PDF signe) et les deux dates qui les accompagnent passent par l'API
+(document genere, PDF signe) et les deux dates qui les accompagnent passent par l'API
 REST de Grist avec un jeton d'ecriture, car `applyUserActions` est refuse a un
 non-proprietaire pour une piece jointe. Le jeton sert aussi a certaines lectures
-(voir un PDF, charger les logos) : avec un jeton en lecture seule, les regles par
+(telecharger la convention, voir le PDF signe, charger les logos) : avec un jeton en lecture seule, les regles par
 defaut du document refusent le telechargement a un non-proprietaire. Il n'est
 jamais ecrit dans la console, un message ni une adresse affichee.
 
@@ -331,20 +386,21 @@ bloc affiche « Droits insuffisants ».
 
 ### Pieces jointes : a savoir
 
-- Grist ne filtre pas les pieces jointes par table : la protection des PDF vient
+- Grist ne filtre pas les pieces jointes par table : la protection des fichiers vient
   des regles d'acces sur `Conventions` et `Modeles_convention`, pas d'un filtre
   sur les fichiers eux-memes.
-- Le widget ne supprime jamais une piece jointe. Un fichier remplace (PDF genere
-  ou signe) reste dans le document, non rattache a une cellule ; Grist ne le
+- Le widget ne supprime jamais une piece jointe. Un fichier remplace (document
+  genere ou signe) reste dans le document, non rattache a une cellule ; Grist ne le
   nettoie pas.
 
 ### Donnees personnelles
 
 - Nom, prenom et fonction du **signataire du club** (lus dans `Contacts`) et du
   **representant de l'agence** (saisis dans la fenetre, enregistres dans
-  `Conventions`), reproduits dans le PDF.
+  `Conventions`), reproduits dans le document Word genere.
 - Le PDF signe contient en plus des **signatures manuscrites**.
-- Le widget n'ecrit jamais dans `Contacts` ni de coordonnees (e-mail, telephone).
+- La fenetre Convention peut creer un contact dans `Contacts`, avec son e-mail
+  (obligatoire pour ce nouveau contact) ; le telephone n'est pas demande.
   La duree de conservation de ces fichiers n'est pas encore decidee.
 
 ## Widgets en pause
