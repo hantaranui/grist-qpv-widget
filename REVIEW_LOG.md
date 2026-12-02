@@ -1435,7 +1435,7 @@ Ce qui a pris du temps : définir ce que veut dire « financement » (tout le bl
 Tests : 1150 au départ, 1565 à la fin, 0 échec, aucun test « à faire ». Fichiers de test créés : test/profil-agence.test.js, test/profil-agence-enregistrement.test.js, test/profil-agence-ajout.test.js, test/profil-agence-filtres.test.js, test/profil-agence-liste-vide.test.js, test/profil-agence-relecture.test.js, test/export-csv-protection.test.js.
 Fichiers modifiés : CLAUDE.md, README.md, REVIEW_LOG.md, actions-dashboard.html, docs/backlog.md, docs/ux/profil-agence.md (nouveau), src/actions-dashboard/script.js, src/actions-dashboard/style.css, test/export-csv-protection.test.js (nouveau), test/profil-agence-ajout.test.js (nouveau), test/profil-agence-enregistrement.test.js (nouveau), test/profil-agence-filtres.test.js (nouveau), test/profil-agence-liste-vide.test.js (nouveau), test/profil-agence-relecture.test.js (nouveau), test/profil-agence.test.js (nouveau)
 Build refait : oui
-Commits : un seul commit (sprint regroupé avant publication) ; numéro à compléter après le commit.
+Commits : 32cafa4 (sprint regroupé avant publication).
 Publié sur TEST : non
 Reste à faire avant la PROD : recette avec un vrai compte non propriétaire ; reporter la structure et les règles dans TEST puis PROD ; validation du chef de projet ; modèle de données et fiches de documentation technique.
 Mise en PROD : non
