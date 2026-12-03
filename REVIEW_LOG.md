@@ -1439,3 +1439,4 @@ Commits : 32cafa4 (sprint regroupé avant publication).
 Publié sur TEST : non
 Reste à faire avant la PROD : recette avec un vrai compte non propriétaire ; reporter la structure et les règles dans TEST puis PROD ; validation du chef de projet ; modèle de données et fiches de documentation technique.
 Mise en PROD : non
+Recette TEST du profil Agence : 9 parcours à jouer OK (Testeur 1) ; 1 anomalie au premier passage (convention, année absente), corrigée puis rejouée OK ; 8 cas déjà vérifiés en DEV. Carnet : docs/tests/cas-de-test-profil-agence.tsv et .md. Essais de sécurité E13 à E16 : OK. Essais plus poussés (pièces jointes d'une autre agence) : reportés en fin de projet.
