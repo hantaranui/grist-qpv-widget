@@ -595,7 +595,7 @@ User story : En tant que DR, je veux voir facilement si les codes MEE ont été 
 | 0.2 | Audit des règles d'accès existantes | auditeur-securite | FAIT |
 | 0.3 | Préparer la structure et un compte de test dans le document DEV | Hanta | FAIT |
 | 0.4 | Préparer les règles dans le document DEV | Hanta | FAIT |
-| 0.5 | Reporter la structure et les règles dans TEST puis PROD, avant la fusion | Hanta | À faire |
+| 0.5 | Reporter la structure et les règles dans TEST puis PROD, avant la fusion | Hanta | FAIT (en production depuis le 04/12/2026) |
 
 Résultat de 0.1 :
 
@@ -626,7 +626,7 @@ La tâche 3.1 est à faire AVANT tout masquage.
 | 3.2 | Enregistrement et non-régression des autres profils couverts par des tests (test/profil-agence-enregistrement.test.js) | testeur | FAIT |
 | 3.3 | Dans la fiche d'une agence, « Supprimer » est masqué et l'agence est affichée en texte | dev-interface | FAIT |
 | 3.4 | Le bloc Financement d'une agence est en lecture seule, sans « + Ajouter un financeur » ni « Retirer » | dev-interface | FAIT |
-| 3.5 | Enregistrer une fiche avec un vrai compte non propriétaire, à jouer à la recette sur TEST | Hanta | À faire |
+| 3.5 | Enregistrer une fiche avec un vrai compte non propriétaire, à jouer à la recette sur TEST | Hanta | FAIT (recette sur TEST terminée) |
 
 ### Sprint 4 — Ajout d'une action
 
@@ -656,7 +656,7 @@ Territoire décidé : clubs dont Agence_s_ contient son agence.
 |---|---|---|---|
 | 6.1 | Relecture du code : aucun bloquant ; points mineurs traités ou listés en dette technique | relecteur | FAIT |
 | 6.2 | Audit de sécurité : audit réalisé, points traités ; détail dans le document privé | auditeur-securite | FAIT |
-| 6.3 | Recette : carnet de recette, puis essais avec un vrai compte non propriétaire, y compris pour la convention et l'assurance. À vérifier avec un vrai compte non propriétaire : pièces jointes (convention, assurance, logo) ; ouvrir un export CSV dans un tableur avec une action dont l'intitulé commence par une tabulation ; enregistrer une fiche ; date qui ne se décale pas d'un jour | recetteur, puis Hanta | À faire |
+| 6.3 | Recette : carnet de recette, puis essais avec un vrai compte non propriétaire, y compris pour la convention et l'assurance. À vérifier avec un vrai compte non propriétaire : pièces jointes (convention, assurance, logo) ; ouvrir un export CSV dans un tableur avec une action dont l'intitulé commence par une tabulation ; enregistrer une fiche ; date qui ne se décale pas d'un jour | recetteur, puis Hanta | recette sur TEST terminée (9 parcours OK, 8 cas déjà vérifiés, validée par le chef de projet) ; essais complémentaires reportés à la fin du projet |
 | 6.4 | Mettre à jour CLAUDE.md, README et le modèle de données : Campagnes absente de CLAUDE.md, le tableau de bord écrit dans Contacts depuis la convention, le fichier de convention est un document Word ; documenter aussi les décisions 8 et 9 de docs/ux/profil-agence.md §9. Reste aussi les fiches de la documentation technique | documentaliste | FAIT : note UX, CLAUDE.md, README. À faire : modèle de données (autre dépôt), fiches de la documentation technique |
 | 6.5 | Bandeau : vérification | Hanta | À faire |
 | 6.6 | Mettre à jour la note UX (textes retirés, tableau, décisions) | documentaliste | FAIT |
