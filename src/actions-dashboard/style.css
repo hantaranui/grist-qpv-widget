@@ -805,6 +805,29 @@ td:last-child { padding-right: var(--ft--table-padding-x); padding-left: var(--f
 .finance-row { display: grid; grid-template-columns: minmax(140px, 1.7fr) minmax(90px, 0.7fr) minmax(80px, 0.95fr) 62px; gap: 12px; min-height: var(--ft--form-control-height); align-items: center; }
 .finance-row .finance-status { display: flex; align-items: center; min-height: var(--ft--form-control-height); padding: 6px 8px; color: var(--ink); }
 .finance-row .form-control { min-width: 0; }
+/* Tableau des financeurs en consultation. Les regles generales « table », « th » et « td »
+   plus haut sont prevues pour la liste des actions (980 px minimum, colonnes fixes,
+   en-tetes en capitales) : on les annule ici seulement, pour que le tableau tienne dans sa
+   carte, y compris sur mobile. Le tableau principal ne change pas. */
+.finance-lecture { min-width: 0; table-layout: auto; }
+.finance-lecture th,
+.finance-lecture td { height: auto; vertical-align: top; text-align: left; }
+.finance-lecture th {
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.32;
+  padding: var(--ft--table-padding-y) var(--ft--table-padding-x);
+  text-transform: none;
+}
+/* En-tetes de colonne : meme couleur que ceux du bloc modifiable (.finance-list-head). */
+.finance-lecture thead th { color: var(--muted); font-weight: 700; }
+/* Un nom de financeur long passe a la ligne, il n'est jamais coupe ni tronque. */
+.finance-lecture tbody th { overflow-wrap: anywhere; }
+.finance-lecture tbody tr:hover { background: transparent; }
 /* Bloc « Convention » : de simples phrases dans le cadre de la fiche. */
 .convention-fields p { margin: 0; color: var(--ink); }
 .convention-fields .convention-aide { color: var(--muted); }

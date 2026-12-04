@@ -67,7 +67,7 @@ Règles du plan :
 - Nom du fichier signé (2026-10-26) : `Convention-signee-[dispositif]-[club]-[année].pdf`, mêmes règles de nettoyage que le PDF généré.
 - Bug majeur corrigé (fiche C51, 2026-10-26) : aucun appel réseau de la génération n'avait de délai maximum, sauf pdfmake ; une coupure réseau bloquait la fenêtre indéfiniment. Corrigé : délai maximum (conventionAvecDelai) sur tous les appels (jeton, logos, envoi, PATCH, relecture, enregistrement). Même correction nécessaire et faite pour le dépôt du fichier signé (S9).
 
-## Structure Grist (créée dans DEV7 et dans TEST, à créer dans PROD avant la fusion)
+## Structure Grist (créée dans le document DEV et dans TEST, à créer dans PROD avant la fusion)
 
 **Table `Modeles_convention`** : `Code`, `Titre`, `Dispositif` (lien), `Avec_annee`, `Contenu`, `Version`, `Actif`, `Logo` (pièce jointe), `Logo_partenaire` (pièce jointe, facultatif).
 
@@ -81,7 +81,7 @@ Règles du plan :
 - Sinon : Dispositif sans modèle.
 - Tables de convention refusées par Grist : Droits insuffisants.
 
-**Règles d'accès posées (DEV7, TEST ; à reposer en PROD) :**
+**Règles d'accès posées (document DEV, TEST ; à reposer en PROD) :**
 
 | Table | Propriétaires | FT National | FT Régional | FT Départemental | ANS | Anonyme |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -94,7 +94,7 @@ Voir §3 et §11 de la note pour la liste complète (titres `#`/`##`/`###`, para
 
 **Les 11 cases officielles** : `[Année]`, `[Nom du club]`, `[SIRET du club]`, `[Siège du club]`, `[Signataire du club]`, `[Fonction du signataire]`, `[Nom de l'agence]`, `[Adresse de l'agence]`, `[Représentant de l'agence]`, `[Fonction du représentant]`, `[SIRET de l'agence]`.
 
-Les trois modèles officiels (Du stade vers l'emploi, Match des métiers, Parcours de remobilisation) sont saisis dans DEV7 et dans TEST, jamais dans le dépôt (public). Stade utilise `[SIRET de l'agence]` sans adresse ; Match et Remobilisation utilisent `[Adresse de l'agence]` sans SIRET, fidèles aux Word officiels.
+Les trois modèles officiels (Du stade vers l'emploi, Match des métiers, Parcours de remobilisation) sont saisis dans le document DEV et dans TEST, jamais dans le dépôt (public). Stade utilise `[SIRET de l'agence]` sans adresse ; Match et Remobilisation utilisent `[Adresse de l'agence]` sans SIRET, fidèles aux Word officiels.
 
 ## Tâches
 
@@ -102,11 +102,11 @@ Les trois modèles officiels (Du stade vers l'emploi, Match des métiers, Parcou
 
 ### S4. Fonction A : afficher le bloc « Convention »
 
-**Fait entièrement (fiches C24 à C26).** R1 jouée en local (campagne C01, DEV7, version 7e951b4) : 15 cas OK. **À rejouer sur TEST par le collègue** (campagne C03, pas encore faite).
+**Fait entièrement (fiches C24 à C26).** R1 jouée en local (campagne C01, document DEV, version 7e951b4) : 15 cas OK. **À rejouer sur TEST par le collègue** (campagne C03, pas encore faite).
 
 ### S5. Fonction B : fenêtre « Convention » et informations enregistrées
 
-**Fait entièrement (fiches C27 à C34).** R2 : 28 cas écrits (CONV-16 à 43), campagne C02 (DEV7, version cb52eb6) : 13 cas vérifiés pendant les contrôles à l'écran. **À rejouer sur TEST par le collègue** (campagne C03).
+**Fait entièrement (fiches C27 à C34).** R2 : 28 cas écrits (CONV-16 à 43), campagne C02 (document DEV, version cb52eb6) : 13 cas vérifiés pendant les contrôles à l'écran. **À rejouer sur TEST par le collègue** (campagne C03).
 
 S6 supprimée le 2026-10-22 : pas d'ajout de contact dans la convention.
 
@@ -121,9 +121,9 @@ S6 supprimée le 2026-10-22 : pas d'ajout de contact dans la convention.
 - Case `[SIRET de l'agence]` ajoutée (fiche C49).
 - Lisibilité : interligne 1,2, espaces (fiche C47).
 
-**Vérifié dans DEV7 avec un vrai compte FT Régional non propriétaire** : génération et ouverture du PDF réussies.
+**Vérifié dans le document DEV avec un vrai compte FT Régional non propriétaire** : génération et ouverture du PDF réussies.
 
-**R4 : 36 cas écrits (CONV-44 à 79), campagne C06... (en fait C04).** Pas encore jouée (sauf vérifications manuelles ponctuelles pendant le développement). Cas M1 à M7 à jouer dans DEV7 (jamais sur TEST, pour ne pas gêner la recette du collègue).
+**R4 : 36 cas écrits (CONV-44 à 79), campagne C06... (en fait C04).** Pas encore jouée (sauf vérifications manuelles ponctuelles pendant le développement). Cas M1 à M7 à jouer dans le document DEV (jamais sur TEST, pour ne pas gêner la recette du collègue).
 
 **7.6 (essai sur papier) : fait à l'écran seulement (pas d'imprimante disponible).** Hanta juge le rendu bon avec les trois vrais modèles. À confirmer sur un vrai papier dès que possible (longueur des pointillés notamment).
 
@@ -131,13 +131,13 @@ S6 supprimée le 2026-10-22 : pas d'ajout de contact dans la convention.
 
 **Fait entièrement (fiches C50, C51).** Bug majeur trouvé et corrigé : coupure réseau bloquait la fenêtre indéfiniment (voir plus haut, décisions). D-S8-7 vérifiée (Grist ne nettoie jamais les orphelins).
 
-**R5 : 26 cas écrits (CONV-80 à 105), campagne C05.** Pas encore jouée. Cas de changement de modèle actif (CONV-86, 87) à jouer dans DEV7.
+**R5 : 26 cas écrits (CONV-80 à 105), campagne C05.** Pas encore jouée. Cas de changement de modèle actif (CONV-86, 87) à jouer dans le document DEV.
 
 ### S9. Fonction F : déposer et remplacer le fichier signé
 
 **Fait entièrement (fiches C52 à C54).** Nom du fichier signé renommé, « Voir la convention signée » ajouté, correction de l'année invalide dans le nom du fichier, délais maximum sur tous les appels réseau du dépôt (même leçon que C51, appliquée directement cette fois).
 
-**R6 : 33 cas écrits (CONV-106 à 138), campagne C06.** Pas encore jouée. Cas CONV-112 (année invalide, test de robustesse artificiel) et CONV-130 (droits refusés, règles d'accès à modifier temporairement) à jouer dans DEV7.
+**R6 : 33 cas écrits (CONV-106 à 138), campagne C06.** Pas encore jouée. Cas CONV-112 (année invalide, test de robustesse artificiel) et CONV-130 (droits refusés, règles d'accès à modifier temporairement) à jouer dans le document DEV.
 
 ### S10. Clôture
 
@@ -146,7 +146,7 @@ S6 supprimée le 2026-10-22 : pas d'ajout de contact dans la convention.
 | 10.1 | Examen de sécurité final : jetons (écriture pour Voir/rattachement/dépôt, jamais affichés), pdfmake et empreintes SRI, source du logo et de la police si Marianne un jour, règles d'accès (ANS sans accès), contenu de `actions-dashboard.html` (aucun texte de modèle, aucun secret, aucune donnée réelle). | auditeur-securite | Aucun | Rapport sans point bloquant. |
 | 10.2 | Documentation : README (section Convention, tables lues et écrites, données personnelles : nom/prénom/fonction du signataire et du représentant, signatures sur le PDF signé), carnet de tests, note UX alignée sur le code (aucun écart connu restant), CLAUDE.md (règle du mode sombre, recette avec un vrai compte non propriétaire, règle sur les commandes de lecture des agents une fois tranchée). | documentaliste | `README.md`, `docs/tests/`, `docs/ux/convention.md`, `CLAUDE.md` | Relecture par Hanta : aucun nom de document Grist, aucune adresse réelle. |
 | R7 | Recette complète sur TEST : R1 à R6 rejouées par le collègue (campagne C03 pour R1/R2, C04/C05/C06 pour R4/R5/R6, ou campagnes propres), avec de vrais comptes (National déjà disponible, Régional disponible, **Départemental à préparer**). | recetteur, collègue | `docs/tests/` | Compte rendu final, carnet Excel à jour. |
-| 10.3 | Structure dans PROD (`Conventions`, `Modeles_convention` avec `Logo`/`Logo_partenaire`, `Structures.Ville`, `Agences.Siret` si absente, règles d'accès) avant la fusion. Les 3 modèles officiels et leurs logos à saisir dans PROD (jamais dans le dépôt). Journal des évolutions dans DEV2 ; fusion dans main seulement sur accord de Hanta. | Hanta | Aucun | Page publiée vérifiée après fusion. |
+| 10.3 | Structure dans PROD (`Conventions`, `Modeles_convention` avec `Logo`/`Logo_partenaire`, `Structures.Ville`, `Agences.Siret` si absente, règles d'accès) avant la fusion. Les 3 modèles officiels et leurs logos à saisir dans PROD (jamais dans le dépôt). Journal des évolutions dans le document DEV ; fusion dans main seulement sur accord de Hanta. | Hanta | Aucun | Page publiée vérifiée après fusion. |
 
 ### Évolution 1 (E1) — Allègement de la fenêtre Convention
 
@@ -236,7 +236,7 @@ Questions réglées : Q-C (logo : vient du Word officiel, colonnes Logo/Logo_par
 - `script.js` dépasse 3700 lignes : les tests existants (729 au 2026-10-26) doivent rester verts à chaque tâche.
 - Fichiers PDF orphelins (générés et signés) qui s'accumulent à chaque re-génération ou remplacement, jamais nettoyés par Grist ni par le widget : à relier à la démarche RGPD globale (durée de conservation des noms de signataires).
 - Comptes réels non propriétaires nécessaires pour les cas de droits (National et Régional disponibles ; **Départemental encore à préparer** pour R4/R5/R6).
-- CONV-130 (R6) : nécessite de modifier temporairement les règles d'accès dans DEV7, à remettre en état scrupuleusement après le test.
+- CONV-130 (R6) : nécessite de modifier temporairement les règles d'accès dans le document DEV, à remettre en état scrupuleusement après le test.
 - Dépôt public : aucun texte de modèle, aucun secret, aucune donnée réelle, aucun logo réel dans le dépôt (seulement dans Grist).
 - Données personnelles : nom, prénom, fonction du signataire et du représentant, signatures sur les PDF générés et signés. Durée de conservation à traiter dans la démarche RGPD globale.
 - Incident Grist du 24/10/2026 (grist.numerique.gouv.fr) sur un autre document (tableau de bord des actions, pas la convention) : blocage « No Write Access » pour au moins deux utilisatrices Régional, malgré des règles d'accès vérifiées correctes ; piste en cours : session/cache de navigateur à reconnecter, suite à des mises à jour de la plateforme le 23/10. Sans lien avec le chantier Convention.
@@ -305,12 +305,12 @@ Décisions :
 - E3-24 : réponses de Hanta aux 4 points soulevés par le testeur après la mise à jour complète des tests :
   - Point 1 (ancien PDF : l'aide Word s'affiche avant le premier clic) : accepté tel quel, défaut mineur non bloquant.
   - Point 2 (dates de création/modification non fixées) : confirmé que ce n'est pas un problème RGPD (ce n'est pas une donnée personnelle). E3-12 est précisée : seuls creator, lastModifiedBy, title et description sont à fixer à des valeurs neutres ; les dates réelles restent celles du moment de génération, sans besoin de les fixer.
-  - Point 3 (3 zones manuscrites non testées, car elles sont dans le texte des modèles Grist) : à vérifier par Hanta directement dans Grist (DEV7/TEST), ce n'est pas un sujet de code.
+  - Point 3 (3 zones manuscrites non testées, car elles sont dans le texte des modèles Grist) : à vérifier par Hanta directement dans Grist (document DEV et TEST), ce n'est pas un sujet de code.
   - Point 4 (extension insensible à la casse, .DOCX accepté) : accepté, c'est un comportement robuste, pas un bug.
 - E3-25 : REVIREMENT complet sur le traitement des champs vides dans le document Word. Décision finale de Hanta, après réflexion sur la priorité donnée dès le départ par le chef de projet (« le plus facile possible pour les agents, qui n'aiment déjà pas changer leurs habitudes ») : TOUS les champs vides (aussi bien les vrais champs de données Grist que les zones manuscrites comme « Fait à… », « À…, le… », etc.) redeviennent des POINTILLÉS, exactement comme pour le PDF, SANS AUCUNE couleur, sans surlignage ni soulignement. Raison : c'est la convention que les agents connaissent déjà, zéro nouvelle habitude à apprendre, et c'est aussi la solution la plus simple techniquement.
   - Ceci REMPLACE ENTIÈREMENT E3-5, E3-18 (point b), E3-21 et E3-22 : il n'y a plus de distinction entre catégorie 1 et catégorie 2, toutes les zones vides suivent désormais le même traitement uniforme.
   - Longueur : la même que celle déjà établie pour le PDF (56 points, doublée en E1-21), pour les deux groupes de champs (ceux qui avaient 20 caractères et ceux qui avaient 40), par souci de cohérence et de simplicité : une seule longueur, 56 points, partout.
-- E3-28 : la colonne Conventions.PDF_genere garde son nom technique inchangé (décision E3-11 confirmée), mais son ÉTIQUETTE AFFICHÉE dans Grist devient « Docx/PDF généré », pour plus de clarté pour les utilisatrices. Une description est ajoutée sur la colonne, expliquant pourquoi le nom technique reste PDF_genere : il est partagé avec d'autres widgets du Partenariat simplifié, et un renommage casserait silencieusement tout widget qui le lirait par son nom technique. Appliqué dans DEV7 et TEST par Hanta directement dans Grist (pas une modification de code).
+- E3-28 : la colonne Conventions.PDF_genere garde son nom technique inchangé (décision E3-11 confirmée), mais son ÉTIQUETTE AFFICHÉE dans Grist devient « Docx/PDF généré », pour plus de clarté pour les utilisatrices. Une description est ajoutée sur la colonne, expliquant pourquoi le nom technique reste PDF_genere : il est partagé avec d'autres widgets du Partenariat simplifié, et un renommage casserait silencieusement tout widget qui le lirait par son nom technique. Appliqué dans le document DEV et TEST par Hanta directement dans Grist (pas une modification de code).
 - E3-26 : simplification de la phrase du bloc à l'état « Générée » pour le format Word. Décision de Hanta : la longue phrase d'aide (« Téléchargez la convention, modifiez-la si besoin dans Word... ») est RETIRÉE entièrement. Il ne reste que la phrase d'état courte, sur le même modèle que l'état « Signée » (« Convention signée, déposée le [date]. »), soit : « Convention générée le [date]. » Raison : la phrase longue créait une contradiction (modifier dans Word ET compléter à la main après impression), et devait rester aussi sobre que celle de l'état Signée.
 - E3-27 : bug visuel constaté par Hanta à l'écran : un espace vide persiste en haut du bloc Convention, même quand aucun message d'erreur ni de confirmation n'est affiché. À corriger : l'espace ne doit apparaître que si un message est réellement présent.
 - E3-29 (réponse à Q-E3-26) : confirmé, la simplification de la phrase (« Convention générée le [date]. », sans phrase d'aide) s'applique AUX DEUX FORMATS, Word et ancien PDF. Raison : cohérence, et le code PDF (pdfmake) sera de toute façon retiré à terme.
@@ -329,7 +329,7 @@ Décisions :
 
 Besoin d'origine : en tant que directeur d'agence, connaître les actions financées AAP 2026-2027 et indiquer les actions refusées faute de budget à réaliser. Distinguer "refusées" (FT ne souhaite pas faire l'action avec ce club) de "non financées" (pas de financement). Pour ce sprint, on ne traite QUE le refus (statut "Non retenu" + raison) ; le cas "non financée faute de budget" n'est pas couvert, à traiter plus tard si besoin (probablement via un autre statut, pas une raison supplémentaire).
 
-Déjà fait par Hanta dans Grist (DEV7 et TEST) : colonne Actions.Statut, choix "Non retenu" ajouté. Nouvelle colonne technique Actions.Raison_du_refus (Choice, liste extensible), 4 raisons déjà définies : "Non pertinent pour les besoins du territoire", "Pas de contact avec la structure", "Dossier ne correspondant pas au cahier des charges", "Opération déjà programmée avec une autre structure".
+Déjà fait par Hanta dans Grist (document DEV et TEST) : colonne Actions.Statut, choix "Non retenu" ajouté. Nouvelle colonne technique Actions.Raison_du_refus (Choice, liste extensible), 4 raisons déjà définies : "Non pertinent pour les besoins du territoire", "Pas de contact avec la structure", "Dossier ne correspondant pas au cahier des charges", "Opération déjà programmée avec une autre structure".
 
 Décisions de Hanta (réponses aux questions bloquantes du chef de projet) :
 - E4-1 (Q1) : nom technique exact de la colonne : Raison_du_refus.
@@ -351,7 +351,7 @@ Questions encore ouvertes (non bloquantes, à trancher avec designer-ux/dev-inte
 - E4-12 (F) : suivre la structure d'erreur de la fenêtre d'ajout d'une action existante, pas une nouvelle structure du design system.
 - E4-13 (G) : couleur (--ft-color-background-neutral-weak), seuil mobile (560 ou 700px) et largeurs de cartes (.85fr/1.15fr) acceptés tels quels pour démarrer, à confirmer visuellement une fois codé.
 - E4-14 : décision de Hanta suite au travail de dev-backend. hasRaisonColumn() est accepté (même principe que Code_MEE, protection contre une colonne absente). PAS de liste de secours ajoutée pour Raison_du_refus, ni "Non retenu" dans FALLBACK_CHOICES des statuts : risque accepté pour l'instant (fonctionnalité récente, pas de donnée réelle encore en jeu), à surveiller comme dette technique si un problème de lecture Grist survient en pratique.
-- E4-15 : retour d'écran de Hanta après premier essai dans DEV7. (a) Le bloc Financement est trop serré avec les largeurs .85fr/1.15fr (le texte du Financeur est coupé) : repli sur .75fr/1.25fr, déjà prévu en commentaire par dev-interface. (b) Le champ Montant est trop large visuellement : à réduire. (c) Pierre (chef de projet) préfère visuellement le style de la maquette de comparaison (fond crème, contour bleu épais, texte en gras) à la couleur actuelle du design system (--ft-color-background-neutral-weak). Décision de Hanta : NE PAS copier les couleurs de la maquette telles quelles (elles étaient approximées depuis une capture d'écran, pas les vraies variables du design system). designer-ux doit chercher l'équivalent le plus proche DANS les vraies classes du design system, pour le même esprit visuel (plus de contraste sur la sélection), sans inventer de couleur. (d) Ajouter une info-bulle (title) sur le champ Financeur, même principe que pour Raison du refus, pour voir le nom complet quand il est coupé visuellement.
+- E4-15 : retour d'écran de Hanta après premier essai dans le document DEV. (a) Le bloc Financement est trop serré avec les largeurs .85fr/1.15fr (le texte du Financeur est coupé) : repli sur .75fr/1.25fr, déjà prévu en commentaire par dev-interface. (b) Le champ Montant est trop large visuellement : à réduire. (c) Pierre (chef de projet) préfère visuellement le style de la maquette de comparaison (fond crème, contour bleu épais, texte en gras) à la couleur actuelle du design system (--ft-color-background-neutral-weak). Décision de Hanta : NE PAS copier les couleurs de la maquette telles quelles (elles étaient approximées depuis une capture d'écran, pas les vraies variables du design system). designer-ux doit chercher l'équivalent le plus proche DANS les vraies classes du design system, pour le même esprit visuel (plus de contraste sur la sélection), sans inventer de couleur. (d) Ajouter une info-bulle (title) sur le champ Financeur, même principe que pour Raison du refus, pour voir le nom complet quand il est coupé visuellement.
 - E4-16 : réponse de Hanta sur le style de la case sélectionnée (E4-15 c, proposition de designer-ux §5.1 de docs/ux/statut-non-retenu.md). Le fond crème de la maquette ne peut pas être repris (il appartiendrait à la famille "warning", déjà utilisée par "À confirmer" et "Planifiée", ce qui créerait une confusion). DÉCISION : Option A retenue - outline: 2px solid var(--ft-color-border-primary-default) sur la case CHOISIE, appliqué aux 5 statuts (pas seulement "Non retenu"), pour la cohérence visuelle. Le fond reste --ft-color-background-neutral-weak pour "Non retenu", inchangé par ailleurs. Option B (bordure permanente sur toutes les cases) rejetée, jugée superflue.
 - E4-17 : correction suite à un malentendu sur E4-16. Hanta n'avait pas été consultée sur le choix entre l'option A (contour bleu seul) et l'option B (contour gris sur les 5 cases + bleu sur la choisie, §5.1 de docs/ux/statut-non-retenu.md) : Claude avait tranché seul pour A. DÉCISION FINALE DE HANTA : Option B (remplace la décision d'E4-16), avec deux contraintes précises : (1) AUCUN agrandissement des cases : un contour (outline, pas border) existe déjà au survol sans changer la taille des cases ; réutiliser ce même mécanisme pour le contour gris permanent, pas un "border" classique qui grandit la case. (2) Les cases "Annulée" et "Non retenu" doivent prendre TOUTE LA LARGEUR de leur colonne (comme sur la maquette d'origine, correspondant à l'option "grille 3+2" validée par Pierre), pas seulement épouser leur contenu (actuellement justify-self: start). ATTENTION : designer-ux avait signalé que cela faisait déborder à droite le calque visuel du design system - à vérifier concrètement à l'écran avant de considérer que c'est résolu.
 - E4-18 : correction technique sur E4-17, suite à l'étude de dev-interface. Deux hypothèses de la décision E4-17 étaient inexactes : (1) le contour bleu existant (style.css:717) n'a PAS d'offset négatif, c'est un outline simple qui n'agrandit pas la grille, donc rien à reproduire à l'identique sur ce point précis ; (2) le contour au survol n'est pas un outline mais un calque ::before du design system (.with-checked-bg), positionné avec des marges négatives (top:-.75rem, left:-1.75rem, right:-.75rem, bottom:-.75rem) : si les cases "Annulée" et "Non retenu" passent en pleine largeur (retrait de justify-self: start), ce calque débordera de .75rem à droite de leur colonne, exactement le problème déjà signalé par designer-ux. DÉCISION DE HANTA : Option C, les deux chantiers sont séparés. (a) dev-interface fait D'ABORD le contour gris permanent sur les 5 cases (sans toucher à la largeur), un outline simple comme le contour bleu existant, sans offset négatif. (b) La question de la pleine largeur pour "Annulée" et "Non retenu" est mise en attente, à retravailler séparément avec designer-ux une fois (a) fait et vérifié à l'écran.
@@ -454,7 +454,7 @@ Décisions de Hanta :
   - TEST (document Grist "Partenariat Simplifié - TEST - JL") : idem, adresse réelle donnée en privé à dev-backend.
   - Note : les adresses réelles seront nécessairement visibles dans le code source publié (clubs.html), comme c'est déjà le cas avec le système actuel - impossible de les cacher complètement, un widget tournant dans le navigateur. Seul ce fichier de documentation les masque, par prudence.
 - E9-2 : détection automatique par le NOM du document Grist (pas par le domaine, qui diffère entre les deux environnements : grist.numerique.gouv.fr en PROD, grist.aucarre.tech en TEST).
-- E9-3 : si le nom du document ne correspond à aucun des deux connus (DEV7, ou un futur environnement), garder en repli le comportement actuel (demander l'adresse une fois, la stocker dans le navigateur), pour ne rien casser.
+- E9-3 : si le nom du document ne correspond à aucun des deux connus (document DEV, ou un futur environnement), garder en repli le comportement actuel (demander l'adresse une fois, la stocker dans le navigateur), pour ne rien casser.
 - E9-4 : les deux adresses doivent être écrites en CONSTANTES NOMMÉES, groupées en un seul endroit très visible en tête du fichier (pas dispersées), avec un commentaire clair expliquant QUOI changer si jamais l'adresse d'un widget bouge un jour (changement de page Grist, changement de domaine, renommage du document). Même principe de prudence que pour le domaine jsdelivr.net de la Convention, déjà documenté dans ce projet : une adresse figée peut casser, donc elle doit être facile à repérer et à corriger rapidement, par Hanta elle-même si besoin, sans devoir chercher dans tout le fichier.
 - E9-5 : bug trouvé après test réel (collègue) : les deux adresses fixes DASHBOARD_PROD_URL et DASHBOARD_TEST_URL n'ont pas le paramètre ?style=singlePage, qui maintient Grist en plein écran (sans le menu latéral). Résultat : la redirection automatique fait perdre le plein écran, contrairement à l'ancien système où l'utilisateur collait lui-même une adresse qui l'avait déjà. DÉCISION : ajouter ?style=singlePage à la fin des deux adresses fixes.
 ## Sprint E7 — Tri des actions par statut puis par date (actions-dashboard)
@@ -575,3 +575,130 @@ User story : En tant que DR, je veux voir facilement si les codes MEE ont été 
 | 10 | Tests des écrans | testeur |
 | 11 | README et docs | documentaliste |
 | 12 | Cas de recette au format des 18 colonnes du carnet | recetteur |
+
+## Sprint E11 — Profil Agence (valeur de profil « FT Agence »)
+
+### Décisions
+
+- Valeur de profil retenue : « FT Agence ».
+- Un utilisateur = un seul profil, rattaché à une seule agence.
+- Les boutons non autorisés sont MASQUÉS (pas grisés).
+- Les droits sont décidés par les règles d'accès Grist, jamais par le widget.
+- « Hanta » dans la colonne Agent = réglage à la main dans Grist. Une tâche d'agent = 15 minutes environ.
+- Après chaque modification de src/ : npm run build, npm test, git status (seul actions-dashboard.html doit changer parmi les fichiers générés).
+
+### Sprint 0 — Préparer
+
+| N° | Tâche | Agent | Statut |
+|---|---|---|---|
+| 0.1 | Relever la formule de Structures.Agence_s_ et les clubs sans agence | Hanta | FAIT |
+| 0.2 | Audit des règles d'accès existantes | auditeur-securite | FAIT |
+| 0.3 | Préparer la structure et un compte de test dans le document DEV | Hanta | FAIT |
+| 0.4 | Préparer les règles dans le document DEV | Hanta | FAIT |
+| 0.5 | Reporter la structure et les règles dans TEST puis PROD, avant la fusion | Hanta | À faire |
+
+Résultat de 0.1 :
+
+- Formule : `Communes.lookupRecords(Code_Insee=$Code_Insee).Agence`.
+- 3 clubs sur 1571 sans agence (Nouvelle-Calédonie, codes 988xx, absents de Communes).
+- Communes ne contient pas les arrondissements.
+
+### Sprint 1 — Écrans
+
+| N° | Tâche | Agent | Statut |
+|---|---|---|---|
+| 1.1 | Note UX du profil Agence : fiche, ajout d'action, aucun club disponible (note : docs/ux/profil-agence.md) | designer-ux | FAIT |
+
+### Sprint 2 — Détection
+
+| N° | Tâche | Agent | Statut |
+|---|---|---|---|
+| 2.1 | Le tableau de bord reconnaît la personne connectée, son profil et son agence, et ne masque rien si elle n'est pas reconnue | dev-backend | FAIT |
+| 2.2 | Détection couverte par des tests (test/profil-agence.test.js) | testeur | FAIT |
+
+### Sprint 3 — Fiche
+
+La tâche 3.1 est à faire AVANT tout masquage.
+
+| N° | Tâche | Agent | Statut |
+|---|---|---|---|
+| 3.1 | Pour une agence, l'enregistrement de la fiche n'envoie ni l'agence, ni le budget, ni « Ouvert au financement », ni aucune ligne de financement | dev-backend | FAIT |
+| 3.2 | Enregistrement et non-régression des autres profils couverts par des tests (test/profil-agence-enregistrement.test.js) | testeur | FAIT |
+| 3.3 | Dans la fiche d'une agence, « Supprimer » est masqué et l'agence est affichée en texte | dev-interface | FAIT |
+| 3.4 | Le bloc Financement d'une agence est en lecture seule, sans « + Ajouter un financeur » ni « Retirer » | dev-interface | FAIT |
+| 3.5 | Enregistrer une fiche avec un vrai compte non propriétaire, à jouer à la recette sur TEST | Hanta | À faire |
+
+### Sprint 4 — Ajout d'une action
+
+Territoire décidé : clubs dont Agence_s_ contient son agence.
+
+| N° | Tâche | Agent | Statut |
+|---|---|---|---|
+| 4.1 | L'ajout envoie l'agence dans la même opération ; la liste des clubs proposés est limitée par les droits de Grist, pas par le widget | dev-backend | FAIT |
+| 4.2 | La fenêtre d'ajout affiche un message quand aucun club n'est disponible | dev-interface | FAIT |
+| 4.3 | Ajout couvert par des tests (test/profil-agence-ajout.test.js) | testeur | FAIT |
+
+### Sprint 5 — Suite
+
+| N° | Tâche | Agent | Statut |
+|---|---|---|---|
+| 5.1 | Note UX validée ; deux textes d'aide retirés sur décision de Hanta (consultation seule du bloc Financement, liste des clubs) | designer-ux | FAIT |
+| 5.2a | Filtres DR, DD et Agence masqués pour une agence, avec leurs tests (test/profil-agence-filtres.test.js) | dev-interface, testeur | FAIT |
+| 5.2b | Message « Aucune action pour votre agence pour le moment. » | dev-interface | FAIT |
+| 5.2c | Tests du message (test/profil-agence-liste-vide.test.js) | testeur | FAIT |
+| 5.2d | Correction : une agence sans changement n'envoie plus rien à cause d'un retour à la ligne (le test « à faire » est devenu un test normal) | dev-backend, testeur | FAIT |
+| 5.2e | Le dernier profil reconnu est gardé si la relecture de la personne échoue en cours de session, avec ses tests (test/profil-agence-relecture.test.js) | dev-backend, testeur | FAIT |
+| 5.2f | Export CSV du tableau de bord : une cellule qui commence par une tabulation, un retour chariot ou un saut de ligne est protégée comme celles qui commencent par = + - @ (tests ajoutés) | — | FAIT |
+
+### Sprint 6 — Clôture
+
+| N° | Tâche | Agent | Statut |
+|---|---|---|---|
+| 6.1 | Relecture du code : aucun bloquant ; points mineurs traités ou listés en dette technique | relecteur | FAIT |
+| 6.2 | Audit de sécurité : audit réalisé, points traités ; détail dans le document privé | auditeur-securite | FAIT |
+| 6.3 | Recette : carnet de recette, puis essais avec un vrai compte non propriétaire, y compris pour la convention et l'assurance. À vérifier avec un vrai compte non propriétaire : pièces jointes (convention, assurance, logo) ; ouvrir un export CSV dans un tableur avec une action dont l'intitulé commence par une tabulation ; enregistrer une fiche ; date qui ne se décale pas d'un jour | recetteur, puis Hanta | À faire |
+| 6.4 | Mettre à jour CLAUDE.md, README et le modèle de données : Campagnes absente de CLAUDE.md, le tableau de bord écrit dans Contacts depuis la convention, le fichier de convention est un document Word ; documenter aussi les décisions 8 et 9 de docs/ux/profil-agence.md §9. Reste aussi les fiches de la documentation technique | documentaliste | FAIT : note UX, CLAUDE.md, README. À faire : modèle de données (autre dépôt), fiches de la documentation technique |
+| 6.5 | Bandeau : vérification | Hanta | À faire |
+| 6.6 | Mettre à jour la note UX (textes retirés, tableau, décisions) | documentaliste | FAIT |
+| 6.7 | Mettre à jour CLAUDE.md et README | documentaliste | FAIT |
+
+### Dette technique (mineure, non bloquante)
+
+- Fonction commune à créer pour le test « est-ce une agence » (répété à plusieurs endroits) et pour le bloc « Agence : … » (écrit deux fois).
+- Espaces manquantes à quelques lignes de script.js ; opérateurs ?. inutiles dans la fenêtre d'ajout.
+- Commentaire des tables et constantes de la détection à regrouper en tête de fichier.
+- Zone d'annonce nommée d'après l'assurance mais réutilisée pour le message « aucune action ».
+- Texte « Aucune action ne correspond aux filtres. » écrit à deux endroits (index.html et script.js).
+- Clic sur « Déplier » pendant le chargement : les filtres DR, DD et Agence peuvent apparaître un instant.
+- Filtre choisi par un profil, puis profil relu en cours de session : cas très rare, non traité.
+- Retours à la ligne dans un champ d'une ligne : retirés dès que l'agence change un autre champ (comportement du navigateur, identique pour tous les profils).
+- Tests un peu faibles : bouton « Ajouter une action » (valeurs par défaut d'un faux élément), liste de financeurs vide dans la doublure.
+- À vérifier à la recette : date renvoyée à minuit heure locale alors que d'autres lectures utilisent minuit UTC (la date ne doit pas se décaler d'un jour à l'enregistrement).
+- À vérifier à la recette : Campagnes, année dans la convention avec un vrai compte non propriétaire.
+- À vérifier à la recette : annonce du message « aucune action » avec un vrai lecteur d'écran.
+- Widget clubs : aligner la fonction d'export CSV sur celle du tableau de bord.
+- Export CSV : cas limites de début de cellule à réexaminer.
+- pdfmake : son code reste dans le script mais n'est plus appelé (à retirer).
+- Colonne PDF_genere : elle contient maintenant un Word ; nom gardé pour ne rien casser.
+- Commentaires périmés dans script.js (Contacts « lecture seule pour l'instant », Campagnes « absente de TABLES », bouton « Voir la convention »).
+- Documentation : liste des tests incomplète dans CLAUDE.md ; dans le README, table Campagnes absente du tableau de la Convention et deux filtres oubliés dans la liste.
+
+### Chantier de publication (hors sprint, à planifier)
+
+- Séparer le dépôt de travail et le dépôt public, sortir les adresses de documents du code, regrouper la branche avant la première publication.
+
+### Décisions de Pierre et de Hanta du 30/11/2026
+
+- Financement : l'agence voit TOUT le bloc Financement (budget, « Ouvert au financement », financeurs, montants, totaux) en LECTURE SEULE. Les boutons « + Ajouter un financeur » et « Retirer » sont masqués.
+- Statuts « Annulée » et « Non retenue » : autorisés pour l'agence « pour l'instant » (la raison du refus reste modifiable). La corbeille (suppression) reste interdite.
+- Autres écrans : l'agence voit la liste des clubs, modifie les contacts d'un club, et génère la convention de ses actions.
+- Représentant de l'agence dans la convention : saisi à la main, rien à développer.
+- Reporter la structure et les règles dans TEST puis PROD, avant la fusion (détail dans le document privé).
+- Territoire (décision de Hanta) : le territoire d'une agence = les clubs dont la colonne Structures.Agence_s_ contient son agence. Même règle pour la création d'une action et pour la liste des clubs.
+- Changement de club d'une action existante : interdit.
+- Contacts et assurance RC Pro : à faire.
+
+### À part, hors périmètre
+
+- Documentation fausse à corriger (tâche 6.4).
+- Message clair en cas de refus d'enregistrement, pour tous les profils : tâche à part, à planifier.

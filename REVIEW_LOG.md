@@ -222,17 +222,17 @@ Fichiers modifiés : src/clubs/script.js, clubs.html
 Build refait : oui
 Commit : 9334db8 sur fix/jeton-console-clubs
 
-## Tâche 15 — Contacts : règles d'accès dans DEV7 (manuel)
+## Tâche 15 — Contacts : règles d'accès dans le document DEV (manuel)
 
 Date : 21/10/2026
-Agent : aucun (fait à la main dans Grist DEV7, règle relue par auditeur-securite)
+Agent : aucun (fait à la main dans le document DEV, règle relue par auditeur-securite)
 Prompt : sans objet
 
 Note /5 : sans objet
 Ce qui allait : colonnes formules DR = $Club.DR et DD = $Club.DD ajoutées dans Contacts (type Référence) ; règles sur Contacts : propriétaire en tête, pas de création sans club, club non modifiable, FT National sur tout, FT Régional et FT Départemental sur leur périmètre (rec pour modifier et supprimer, newRec pour créer), lecture actuelle inchangée en dernier
 Ce que j'ai fait corriger : règle du Départemental écrite avec newRec au lieu de rec (corrigé) ; identifiant de colonne DD
 Tests : « Voir en tant que » : modification acceptée dans le périmètre et refusée hors périmètre (Régional, Départemental), National sur tout, ANS en lecture seule, changement de club refusé, suppression acceptée. Création non testable dans le tableau (ligne vide refusée) : à tester avec le widget
-Fichiers modifiés : aucun (document Grist DEV7 uniquement)
+Fichiers modifiés : aucun (document DEV uniquement)
 Build refait : non
 Commit : aucun (configuration Grist)
 
@@ -244,7 +244,7 @@ Prompt : écrire docs/ux/contacts-fiche-club.md (parcours, maquettes, messages, 
 
 Note /5 : sans objet
 Ce qui allait : note complète, structures HTML recopiées, existant mesuré (règle .edit-row-lists citée avec ses lignes), ce qui n'est pas vérifié clairement signalé (alert-success, refus de Grist) ; texte brut des erreurs Grist volontairement non affiché
-Ce que j'ai fait corriger : décisions intégrées (Fonction affichée, bouton d'ajout masqué si lecture refusée, « Supprimer », règle mailHref, erreurs du design system, « * champ obligatoire », cartes à moitiés égales, pas d'alerte de succès) ; balise abîmée par VS Code, type de l'e-mail, nom de classe contact-required-note, « Erreur : » uniformisé, DEV2 corrigé en DEV7
+Ce que j'ai fait corriger : décisions intégrées (Fonction affichée, bouton d'ajout masqué si lecture refusée, « Supprimer », règle mailHref, erreurs du design system, « * champ obligatoire », cartes à moitiés égales, pas d'alerte de succès) ; balise abîmée par VS Code, type de l'e-mail, nom de classe contact-required-note, « Erreur : » uniformisé, nom du document DEV corrigé
 Tests : aucun (documentation)
 Fichiers modifiés : docs/ux/contacts-fiche-club.md (créé)
 Build refait : non
@@ -288,7 +288,7 @@ Prompt : carte Contacts (fonction sous le nom, « + Ajouter un contact », « Mo
 Note /5 : 4
 Ce qui allait : note UX suivie ; écarts justifiés et signalés (zone d'annonce hors de la fiche pour qu'elle survive au rechargement, Annuler et Échap ignorés pendant l'envoi, type « club » avec le message de repli) ; aucun texte brut de Grist affiché
 Ce que j'ai fait corriger : rien
-Tests : 212 lancés, 212 réussis (npm test ; la fenêtre n'a pas encore de test automatique). Vérification dans DEV7 avec la version locale : erreurs de saisie, ajout, modification, clavier, affichage, OK en propriétaire ; en « Voir en tant que » FT Régional, création et modification d'un contact de sa région OK (règle de création newRec confirmée) ; refus en ANS : refus constaté en « Voir en tant que » FT Départemental sur un club hors de son département : message de droits affiché, sans texte brut (l'ANS ne voit pas les clubs)
+Tests : 212 lancés, 212 réussis (npm test ; la fenêtre n'a pas encore de test automatique). Vérification dans le document DEV avec la version locale : erreurs de saisie, ajout, modification, clavier, affichage, OK en propriétaire ; en « Voir en tant que » FT Régional, création et modification d'un contact de sa région OK (règle de création newRec confirmée) ; refus en ANS : refus constaté en « Voir en tant que » FT Départemental sur un club hors de son département : message de droits affiché, sans texte brut (l'ANS ne voit pas les clubs)
 Fichiers modifiés : src/clubs/index.html, src/clubs/style.css, src/clubs/script.js, clubs.html
 Build refait : oui
 Commit : b81debf sur feature/contacts-fiche-club
@@ -302,7 +302,7 @@ Prompt : bouton « Supprimer » par ligne, fenêtre de confirmation (alertdialog
 Note /5 : 5
 Ce qui allait : fenêtre d'ajout réutilisée, pas recopiée ; .btn-supprimer repris du tableau de bord ; après un échec, focus sur Annuler (geste prudent), choix de l'agent validé
 Ce que j'ai fait corriger : rien
-Tests : 212 lancés, 212 réussis (npm test). Vérification dans DEV7 : annuler (bouton et Échap), suppression en propriétaire, suppression en « Voir en tant que » FT Régional dans sa région, OK ; refus constaté en DD Ain sur un club hors de son département (message de droits)
+Tests : 212 lancés, 212 réussis (npm test). Vérification dans le document DEV : annuler (bouton et Échap), suppression en propriétaire, suppression en « Voir en tant que » FT Régional dans sa région, OK ; refus constaté en DD Ain sur un club hors de son département (message de droits)
 Fichiers modifiés : src/clubs/index.html, src/clubs/style.css, src/clubs/script.js, clubs.html
 Build refait : oui
 Commit : 23f14dd sur feature/contacts-fiche-club
@@ -330,7 +330,7 @@ Prompt : remplacer les boutons texte Modifier et Supprimer de chaque ligne par l
 Note /5 : 5
 Ce qui allait : changement minimal dans renderContacts ; attributs de fonctionnement gardés (ouverture des fenêtres, retour du focus) ; aucun CSS ajouté sans besoin ; bouton rouge de la fenêtre non touché
 Ce que j'ai fait corriger : rien
-Tests : 212 lancés, 212 réussis (npm test). Vérification dans DEV7 : icônes affichées, info-bulle au survol et au clavier, focus visible, bonnes fenêtres ouvertes, retour du focus, boutons bien espacés en rétrécissant, OK
+Tests : 212 lancés, 212 réussis (npm test). Vérification dans le document DEV : icônes affichées, info-bulle au survol et au clavier, focus visible, bonnes fenêtres ouvertes, retour du focus, boutons bien espacés en rétrécissant, OK
 Fichiers modifiés : src/clubs/script.js, clubs.html
 Build refait : oui
 Commit : dbea258 sur feature/contacts-fiche-club
@@ -357,7 +357,7 @@ Prompt : documenter la gestion des contacts dans README.md (section Widget clubs
 
 Note /5 : sans objet
 Ce qui allait : noms de fonctions, constantes et colonnes vérifiés dans le code avant d'écrire ; message de repli de la suppression aligné sur le code ; décalages restants signalés par l'agent
-Ce que j'ai fait corriger : note UX mise à jour avec les constats de DEV7 (création par un non-propriétaire, refus, affichage)
+Ce que j'ai fait corriger : note UX mise à jour avec les constats du document DEV (création par un non-propriétaire, refus, affichage)
 Tests : 244 lancés, 244 réussis (npm test)
 Fichiers modifiés : README.md, CLAUDE.md, docs/ux/contacts-fiche-club.md
 Build refait : non (src/ inchangé)
@@ -396,12 +396,12 @@ Commit : 78ebd82 sur feature/convention
 
 Date : 2026-10-20
 Agent : @dev-backend
-Prompt : page d'essai jetable essai-pieces-jointes.html (4 boutons : télécharger un fichier, l'ouvrir dans un onglet, l'enregistrer en pièce jointe dans la table Essai_pieces_jointes de DEV6, le relire), puis deux corrections de l'envoi
+Prompt : page d'essai jetable essai-pieces-jointes.html (4 boutons : télécharger un fichier, l'ouvrir dans un onglet, l'enregistrer en pièce jointe dans la table Essai_pieces_jointes du document DEV, le relire), puis deux corrections de l'envoi
 
 Note /5 : 4
 Ce qui allait : les 4 points sont possibles depuis un widget dans Grist ; jeton jamais affiché ; une seule table d'essai écrite ; l'agent n'a pas recopié l'affichage du jeton de fiche-club.
 Ce que j'ai fait corriger : envoi refusé deux fois (« Failed to fetch » avec le jeton dans un en-tête, puis 401) ; il fallait la méthode de fiche-club : jeton dans l'adresse (?auth=), credentials 'omit' et en-tête X-Requested-With. Découvert : fiche-club affiche le jeton d'écriture dans la console (console.info), à corriger.
-Tests : 184 lancés, 184 réussis (npm test, page d'essai présente) ; essai manuel dans DEV6 : 4 sur 4
+Tests : 184 lancés, 184 réussis (npm test, page d'essai présente) ; essai manuel dans le document DEV : 4 sur 4
 Fichiers modifiés : aucun dans le dépôt (essai-pieces-jointes.html jamais commité, supprimé après l'essai)
 Build refait : pas nécessaire
 Commit : aucun pour l'essai (fiche seule)
@@ -524,7 +524,7 @@ Commit : a424826 sur feature/convention
 
 Date : 2026-10-22
 Agent : @auditeur-securite
-Prompt : relire, avant de les poser dans Grist DEV7, les règles d'accès proposées pour Conventions et Modeles_convention, et dire ce qu'il faut vérifier dans Contacts, Agences, Structures et Communes ; donner les essais « Voir en tant que »
+Prompt : relire, avant de les poser dans le document DEV, les règles d'accès proposées pour Conventions et Modeles_convention, et dire ce qu'il faut vérifier dans Contacts, Agences, Structures et Communes ; donner les essais « Voir en tant que »
 
 Note /5 :
 Ce qui allait : défaut réel trouvé (une convention aurait pu être déplacée vers une autre région) ; garde contre les DR ou DT vides ; vérifications de Contacts, Agences, Structures et Communes listées ; essais précis.
@@ -534,7 +534,7 @@ Fichiers modifiés : aucun
 Build refait : pas nécessaire
 Commit : aucun (fiche seule)
 
-## Tâche C12 — Tables, colonnes et règles d'accès de la convention dans Grist DEV7 (manuel)
+## Tâche C12 — Tables, colonnes et règles d'accès de la convention dans le document DEV (manuel)
 
 Date : 2026-10-22
 Agent : aucun (fait à la main dans Grist)
@@ -668,7 +668,7 @@ Prompt : tâche 3.3 du plan, puis correction (ville du club)
 
 Note /5 : sans objet
 Ce qui allait : conventionEtat (À générer, Générée, Signée, Sans modèle, Droits insuffisants ; Signée l'emporte ; plus petit id gardé en cas de doublon) et conventionBlocage (agence, club, dispositif, adresse, dans cet ordre, avec message) ; state.tablesRefusees rempli par load() (noms de tables seulement) ; 3 messages proposés (agence, club, dispositif), à revoir en 4.1 ; rien lancé par l'agent.
-Ce que j'ai fait corriger : le widget ne lisait pas Communes (blocage « adresse » permanent) ; colonne formule Structures.Ville (Texte) créée dans DEV7, et adresse du club lue dans Adresse, Code_postal et Ville ; à créer aussi dans TEST puis en PROD avant la fusion. Q-B (corbeille, annulée) toujours ouverte.
+Ce que j'ai fait corriger : le widget ne lisait pas Communes (blocage « adresse » permanent) ; colonne formule Structures.Ville (Texte) créée dans le document DEV, et adresse du club lue dans Adresse, Code_postal et Ville ; à créer aussi dans TEST puis en PROD avant la fusion. Q-B (corbeille, annulée) toujours ouverte.
 Tests : npm test 254/254 réussis (rien de cassé) ; les nouvelles fonctions ne sont pas encore testées (testeur à suivre)
 Fichiers modifiés : src/actions-dashboard/script.js, actions-dashboard.html
 Build refait : oui
@@ -711,7 +711,7 @@ Prompt : tâche 4.2 du plan, lecture A (aucun bouton, aucun message de blocage)
 Note /5 : 5
 Ce qui allait : bloc en bas de la fiche, style des autres blocs (edit-card, section-head, edit-fields) ; conventionEtat réutilisée sans modification ; textes des 5 états copiés de la note ; aucun bouton, aucun clic, aucune lecture du profil ; classes convention-fields et convention-aide ; couleur --muted déjà définie dans le tableau de bord (variable du design system) ; aucune commande lancée par l'agent ; texte ajouté signalé.
 Ce que j'ai fait corriger : rien. Texte ajouté par l'agent et accepté : « Convention générée. » et « Convention signée. » quand la date est vide (à reporter dans docs/ux/convention.md en 10.2).
-Tests : 277 passés, 0 échec (npm test). Vérifié à l'écran dans DEV7 : « Aucune convention générée » et « Pas encore de modèle » s'affichent. Non vus à l'écran : Générée, Signée (format de la date) et Droits insuffisants (l'ANS ne voit pas le tableau de bord), à couvrir en 4.3.
+Tests : 277 passés, 0 échec (npm test). Vérifié à l'écran dans le document DEV : « Aucune convention générée » et « Pas encore de modèle » s'affichent. Non vus à l'écran : Générée, Signée (format de la date) et Droits insuffisants (l'ANS ne voit pas le tableau de bord), à couvrir en 4.3.
 Fichiers modifiés : src/actions-dashboard/script.js, src/actions-dashboard/style.css, actions-dashboard.html
 Build refait : oui
 Commit : 5a38b41
@@ -739,7 +739,7 @@ Prompt : cas de recette de R1 (affichage du bloc), puis correction des valeurs s
 Note /5 : 5
 Ce qui allait : 15 cas en lecture seule, textes copiés de la note UX, données d'essai précises (dates à 12:00), « Droits insuffisants » non jouable et renvoyé aux tests de C25, absence de boutons signalée comme normale.
 Ce que j'ai fait corriger : ID (CONV-01 à 15), Fonction, Type et Automatisable aux valeurs du carnet, 3 tests de fumée au lieu de 5, Rejouable_PROD à Oui, pas de nouvelle DR ni DD, pas de comptes inventés, VoiceOver. Corrigé ensuite à la main : Automatisable à Non pour CONV-08 à 15, ligne sur le mode sombre.
-Tests : campagne C01 jouée en local sur DEV7 (TEST occupé par la recette des contacts), version 7e951b4 : 15 cas OK sur 15. npm test : 368 passés sur 368, après la fusion de main.
+Tests : campagne C01 jouée en local sur le document DEV (TEST occupé par la recette des contacts), version 7e951b4 : 15 cas OK sur 15. npm test : 368 passés sur 368, après la fusion de main.
 Fichiers modifiés : docs/tests/cas-de-test-convention.tsv, docs/tests/cas-de-test-convention.md
 Build refait : pas nécessaire
 Commit : cas de test commités avant la fusion
@@ -754,7 +754,7 @@ Prompt : tâche 5.1a (découpage de la 5.1), puis correction du style de la fen�
 Note /5 : 5
 Ce qui allait : bouton seulement à l'état À générer ; bouton grisé avec aria-disabled et aria-describedby, un seul message de blocage, texte caché ; fenêtre en lecture seule (club, SIRET, siège, agence, adresse), valeurs échappées ; fermeture par Fermer et Échap, focus rendu au bouton, focus gardé dans la fenêtre ; périmètre respecté (pas de signataires, pas de bloc Modèle et Année) ; 4 tests en échec annoncés à l'avance.
 Ce que j'ai fait corriger : la ligne CSS des fenêtres Ajout et Suppression, modifiée alors qu'un test la vérifie au caractère près ; remise à l'identique, règle séparée pour #conventionModal. Libelle_agence dite « confirmée par le backlog » à tort : la colonne était déjà utilisée dans le code (vérifié).
-Tests : 368 tests, 364 passés, 4 échecs attendus (tests de la 4.2, mis à jour en C28). Vérifié à l'écran dans DEV7 : bouton grisé et message pour A7, ouverture de la fenêtre pour A1, Échap et focus, aucun bouton pour A2 à A6.
+Tests : 368 tests, 364 passés, 4 échecs attendus (tests de la 4.2, mis à jour en C28). Vérifié à l'écran dans le document DEV : bouton grisé et message pour A7, ouverture de la fenêtre pour A1, Échap et focus, aucun bouton pour A2 à A6.
 Fichiers modifiés : src/actions-dashboard/index.html, script.js, style.css, actions-dashboard.html
 Build refait : oui
 Commit : 5ebcf04
@@ -782,7 +782,7 @@ Prompt : tâche 5.1b, plus trois réponses de Hanta (bouton Enregistrer seul, br
 Note /5 : 4
 Ce qui allait : trois blocs, liste des signataires du club, fonction en lecture seule, « Directeur d'agence » prérempli, pied sans « Générer », contrôle de l'année seul, point d'appel conventionEnregistrer pour la 5.2 ; questions posées au lieu d'inventer ; 5 tests en échec annoncés à l'avance.
 Ce que j'ai fait corriger : bug du message d'erreur de l'année visible dès l'ouverture (classe help-block avec invalid-feedback), voir C30.
-Tests : 389 passés, 5 échecs annoncés (mis à jour en C31). Vérifié à l'écran dans DEV7 : trois blocs, signataires, fonction, année refusée puis acceptée au clic suivant, Échap.
+Tests : 389 passés, 5 échecs annoncés (mis à jour en C31). Vérifié à l'écran dans le document DEV : trois blocs, signataires, fonction, année refusée puis acceptée au clic suivant, Échap.
 Fichiers modifiés : src/actions-dashboard/script.js, style.css, actions-dashboard.html
 Build refait : oui
 Commit : 940d8b9
@@ -838,7 +838,7 @@ Prompt : tâche 5.2, avec le préremplissage à la réouverture
 Note /5 : sans objet
 Ce qui allait : une seule opération applyUserActions, mise à jour de la ligne existante (la plus ancienne en cas de doublon) sinon création ; six colonnes écrites, jamais les colonnes de PDF, de date ni DR et DD ; valeurs vides correctes (0, null, "") ; messages de la note, fenêtre laissée ouverte ; rien dans la console ; préremplissage à la réouverture.
 Ce que j'ai fait corriger : rien. À décider en S8 : quel modèle enregistrer lors d'une re-génération (celui de la génération ou le modèle actif). À regarder en R2 : message hors de l'écran sur un petit écran.
-Tests : 415 passés, 0 échec. Vérifié à l'écran dans DEV7 sur ESSAI-CONV-A1 : création d'une seule ligne, réouverture préremplie, mise à jour sans doublon, année vide écrite vide, enregistrement avec « Voir en tant que » FT Régional. L'agence d'essai a dû être rattachée à une DD et une DR existantes.
+Tests : 415 passés, 0 échec. Vérifié à l'écran dans le document DEV sur ESSAI-CONV-A1 : création d'une seule ligne, réouverture préremplie, mise à jour sans doublon, année vide écrite vide, enregistrement avec « Voir en tant que » FT Régional. L'agence d'essai a dû être rattachée à une DD et une DR existantes.
 Fichiers modifiés : src/actions-dashboard/script.js, actions-dashboard.html
 Build refait : oui
 Commit : cb52eb6
@@ -884,7 +884,7 @@ Tests : 434 passés, 0 échec (npm test). Tests propres à 7.2 prévus en 7.3.
 Fichiers modifiés : src/actions-dashboard/script.js, actions-dashboard.html
 Build refait : oui
 Commit : b15f049
-Reste à vérifier au premier essai dans DEV7 : rattachement de la pièce jointe par un non-propriétaire (« Voir en tant que » FT Régional), formats de la pièce jointe et de la date, getBlob de pdfmake 0.3.3, nom de la police. Logo absent (Q-C ouverte). Colonne Modele non mise à jour à la génération (S8).
+Reste à vérifier au premier essai dans le document DEV : rattachement de la pièce jointe par un non-propriétaire (« Voir en tant que » FT Régional), formats de la pièce jointe et de la date, getBlob de pdfmake 0.3.3, nom de la police. Logo absent (Q-C ouverte). Colonne Modele non mise à jour à la génération (S8).
 
 ## Tâche C37 — Cases du modèle : apostrophes et cases vides (S7, correction de la 7.2)
 
@@ -910,7 +910,7 @@ Prompt : tâche 7.2b, décisions D-S7-1 à D-S7-7 de la note
 Note /5 : 5
 Ce qui allait : bouton principal en dernier dans le pied, grisé sans contact ; verrouillage avant toute opération asynchrone, Échap et Fermer ignorés pendant l'attente ; message exact par code d'échec, saisie gardée, focus sur le bouton ; réussite : fenêtre fermée, seul le bloc refait, message « Convention générée. », focus provisoire sur ce message ; 6 tests en échec annoncés à l'avance ; deux fonctions existantes adaptées et signalées.
 Ce que j'ai fait corriger : rien. À reprendre en finition : espacement écrit en dur (-16px), espace en trop au-dessus du texte du bloc (vu à l'écran).
-Tests : 444 tests, 438 passés, 6 échecs attendus (mis à jour en C40). Premier vrai PDF dans DEV7 en propriétaire : 10 cases remplies, nom du fichier, saut de page, numéros de page, signatures sur deux colonnes, gras. Logo absent (Q-C). Note placée en fin de document (Q-A).
+Tests : 444 tests, 438 passés, 6 échecs attendus (mis à jour en C40). Premier vrai PDF dans le document DEV en propriétaire : 10 cases remplies, nom du fichier, saut de page, numéros de page, signatures sur deux colonnes, gras. Logo absent (Q-C). Note placée en fin de document (Q-A).
 Fichiers modifiés : src/actions-dashboard/script.js, style.css, actions-dashboard.html
 Build refait : oui
 Commit : 64a62ef (avec la correction C39)
@@ -924,7 +924,7 @@ Prompt : cycle d'un bug, message rattachement-echoue en « Voir en tant que » F
 Note /5 : 5
 Ce qui allait : cause confirmée par comparaison avec le logo de clubs (applyUserActions refusé à un non-propriétaire pour une pièce jointe neuve), cause probable et cause prouvée bien distinguées ; 11 tests, dont 10 en échec avant la correction ; correction par une seule requête PATCH REST qui écrit PDF_genere et Date_generation (D-S7-1 respectée), même jeton que l'envoi, jamais affiché, sans repli.
 Ce que j'ai fait corriger : rien.
-Tests : 455 tests, 6 échecs attendus de la 7.2b et 10 du rattachement, puis 449 passés (seuls les 6 de la 7.2b restants). Vérifié dans DEV7 : génération réussie en « Voir en tant que » FT Régional.
+Tests : 455 tests, 6 échecs attendus de la 7.2b et 10 du rattachement, puis 449 passés (seuls les 6 de la 7.2b restants). Vérifié dans le document DEV : génération réussie en « Voir en tant que » FT Régional.
 Fichiers modifiés : src/actions-dashboard/script.js, actions-dashboard.html, test/convention-generation.test.js (nouveau)
 Build refait : oui
 Commit : 64a62ef (code) et 8bbec31 (tests)
@@ -999,7 +999,7 @@ Note /5 : sans objet
 Ce qui allait : §11 sans mesure inventée, mesures manquantes relevées dans le Word et décisions D-MEP-1 à 7 ; code : marges 2,5 cm, Roboto 11 pt justifié, titres, retraits et espaces, numéro de page seul absent de la page 1, bloc « Fait à… » + signatures insécable, nouveau marqueur {signatures:ft-gauche}. Questions posées au lieu d'inventer (puce, ordre des signatures).
 Ce que j'ai fait corriger : génération impossible (echec-inattendu) : pageBreakBefore écrite pour pdfmake 0.2, plantait en 0.3.3 (« Cannot read properties of undefined (reading 'length') », relevé par Hanta avec la pause sur exception du navigateur) ; corrigée et rendue robuste (renvoie false si un argument manque).
 Décisions de Hanta : puce ronde acceptée ; ordre intitulé, nom, fonction, espace pour signer ; un titre suivi d'au moins une ligne suffit.
-Tests : 476 tests, 1 fichier en échec au chargement (corrigé en C45), puis 582 passés, 0 échec. Vérifié à l'écran dans DEV7 : titre centré, texte justifié, sous-titres en retrait, numéros de page, « Fait à… » collé aux signatures avec France Travail à gauche.
+Tests : 476 tests, 1 fichier en échec au chargement (corrigé en C45), puis 582 passés, 0 échec. Vérifié à l'écran dans le document DEV : titre centré, texte justifié, sous-titres en retrait, numéros de page, « Fait à… » collé aux signatures avec France Travail à gauche.
 Fichiers modifiés : src/actions-dashboard/script.js, actions-dashboard.html
 Build refait : oui
 Commit : e8ab27a
@@ -1028,7 +1028,7 @@ Prompt : tâche 7.7b (colonnes Logo et Logo_partenaire de Modeles_convention), p
 Note /5 : sans objet
 Ce qui allait : logos lus dans Grist au moment de la génération ; PNG et JPEG reconnus d'après leurs octets ; jamais agrandis ni déformés ; un seul jeton par génération, en écriture, jamais affiché ; un logo absent ou illisible ne bloque pas (logosManquants) ; ancien logo d'en-tête retiré ; source pdfmake citée.
 Ce que j'ai fait corriger : après comparaison avec le Word : haut des logos à 1,25 cm du haut de la page, titre 24 pt sous les logos, titre en retrait de 1 cm à gauche et à droite et 24 pt après. Côté tests : un JPEG d'essai trop haut (réduit à juste titre par le code).
-Tests : 582 tests, 10 échecs attendus, puis 633 tests, 1 échec (test du JPEG), puis 633 passés, 0 échec (npm test). Vérifié à l'écran dans DEV7 : logo à bonne taille, en haut de la première page seulement ; génération sans logo quand la colonne est vide.
+Tests : 582 tests, 10 échecs attendus, puis 633 tests, 1 échec (test du JPEG), puis 633 passés, 0 échec (npm test). Vérifié à l'écran dans le document DEV : logo à bonne taille, en haut de la première page seulement ; génération sans logo quand la colonne est vide.
 Fichiers modifiés : src/actions-dashboard/script.js, actions-dashboard.html, docs/ux/convention.md (§11.1, §11.2), test/convention-generation.test.js, test/convention-modele.test.js, test/convention-logos.test.js (nouveau)
 Build refait : oui
 Commit : 956fd5c (code) et 0ca0699 (tests)
@@ -1043,7 +1043,7 @@ Prompt : décisions de Hanta après comparaison avec le Word (interligne 1,2, 10
 Note /5 : 5
 Ce qui allait : les trois réglages appliqués dans CONVENTION_MISE_EN_PAGE ; protection ajoutée de sa propre initiative pour que le numéro de page reste à 1,25 cm du bas malgré le nouvel interligne, signalée clairement ; conséquences sur les signatures et la place du titre sous les logos annoncées à l'avance et acceptées par Hanta ; 2 tests mis à jour, 1 ajouté pour la protection du numéro de page.
 Ce que j'ai fait corriger : rien.
-Tests : 633 tests, 2 échecs attendus, puis 634 passés, 0 échec (npm test). Vérifié à l'écran dans DEV7 : PDF plus aéré, plus facile à lire, comparé au Word.
+Tests : 633 tests, 2 échecs attendus, puis 634 passés, 0 échec (npm test). Vérifié à l'écran dans le document DEV : PDF plus aéré, plus facile à lire, comparé au Word.
 Fichiers modifiés : src/actions-dashboard/script.js, actions-dashboard.html, test/convention-modele.test.js
 Build refait : oui
 Commit : b613b39 (code) et a29b460 (tests)
@@ -1058,7 +1058,7 @@ Prompt : tâche 7.7c, afficher le message de la décision D-MEP-3 quand logosMan
 Note /5 : 5
 Ce qui allait : deux messages exacts selon le logo concerné ; les deux textes cohabitent dans la même alerte (deux lignes), pour respecter la règle « une seule alerte à la fois » de la note, sans écraser « Convention générée. » ; aucune classe inventée ; les textes du §5 déjà présents dans la note, vérifiés plutôt que dupliqués ; 634 tests toujours verts du premier coup.
 Ce que j'ai fait corriger : rien.
-Tests : 634 passés, 0 échec (npm test). Vérifié à l'écran dans DEV7 : message affiché sans Logo, absent avec Logo rempli, lisible.
+Tests : 634 passés, 0 échec (npm test). Vérifié à l'écran dans le document DEV : message affiché sans Logo, absent avec Logo rempli, lisible.
 Fichiers modifiés : src/actions-dashboard/script.js, actions-dashboard.html
 Build refait : oui
 Commit : 96b4596
@@ -1103,7 +1103,7 @@ Note /5 : 5
 Ce qui allait : modèle actif toujours enregistré dans Modele (D-S8-4) ; une seule écriture par re-génération, aucune suppression de pièce jointe (D-S8-5) ; PDF_signe et Date_depot jamais touchés ; ancien PDF intact en cas d'échec à toute étape (D-S8-6) ; relecture de secours (conventionPdfRattache) si le rattachement échoue sans refus clair ; incohérence signalée honnêtement (la fenêtre suit encore le modèle enregistré, pas l'actif, jusqu'au rechargement) et laissée de côté par décision de Hanta.
 Ce que j'ai fait corriger : bug grave trouvé par Hanta à l'écran : coupure réseau pendant une re-génération → fenêtre bloquée indéfiniment, aucun message, obligation de recharger la page. Deux enquêtes du relecteur : 1) aucun appel réseau n'avait de délai maximum sauf pdfmake → ajout de conventionAvecDelai, appliqué au jeton, aux logos, à l'envoi, au PATCH et à la relecture ; 2) le blocage persistait encore (conventionEnregistrer, le tout premier appel de la chaîne, n'était pas protégé) → corrigé. Côté tests : clearTimeout manquant dans le bac à sable (33 échecs), corrigé en une ligne (test/helpers/widget.js) ; 7 tests de minuterie ensuite mis à jour pour la minuterie supplémentaire de l'enregistrement.
 Tests : plusieurs cycles (682 → 1 échec → 697 avec 33 échecs clearTimeout → 697 avec 7 échecs de minuterie → 697 passés, 0 échec).
-Vérifié à l'écran dans DEV7 : re-génération réussie (nouveau PDF, même fichier remplacé, ancien absent de Grist en double) ; coupure réseau (Offline) : message d'échec affiché tout seul après l'attente, boutons déverrouillés, ancien PDF resté accessible par « Voir la convention ».
+Vérifié à l'écran dans le document DEV : re-génération réussie (nouveau PDF, même fichier remplacé, ancien absent de Grist en double) ; coupure réseau (Offline) : message d'échec affiché tout seul après l'attente, boutons déverrouillés, ancien PDF resté accessible par « Voir la convention ».
 Fichiers modifiés : src/actions-dashboard/script.js, actions-dashboard.html, test/convention-generation.test.js, test/convention-delais.test.js (nouveau), test/helpers/widget.js
 Build refait : oui
 Commit : 2b82bf3 (code) et c17b574 (tests)
@@ -1118,7 +1118,7 @@ Prompt : tâche 9.1a, décisions S9-1 à S9-8 toutes tranchées « oui »
 Note /5 : 5
 Ce qui allait : bouton « Déposer » après « Re-générer » à l'état « Générée » ; lien « Remplacer » seul sur sa ligne à l'état « Signée » ; champ fichier caché déclenché par input.click() ; verrou de la commande utilisée et de « Re-générer » seulement (« Voir » reste utilisable, S9-5) ; région d'attente annoncée ; annulation du sélecteur sans effet. Deux erreurs de ma consigne corrigées par l'agent avant de coder : verrouiller aussi « Voir » (contraire à la note) et l'absence de « Voir la convention signée » (hors périmètre, reporté en 9.1c). 20 tests ajoutés, 6 mis à jour, dont une précision sur l'état « Signée » qui affiche déjà un bouton (le lien).
 Ce que j'ai fait corriger : rien dans le code. Mon prompt initial contredisait la note sur le verrouillage de « Voir » ; corrigé avant tout code grâce aux questions de l'agent.
-Tests : 697 tests, 6 échecs attendus, puis 717 passés, 0 échec (npm test). Vérifié à l'écran dans DEV7 : bouton « Déposer » visible, sélecteur de fichiers s'ouvre, annulation sans effet, espacement du bloc correct.
+Tests : 697 tests, 6 échecs attendus, puis 717 passés, 0 échec (npm test). Vérifié à l'écran dans le document DEV : bouton « Déposer » visible, sélecteur de fichiers s'ouvre, annulation sans effet, espacement du bloc correct.
 Fichiers modifiés : src/actions-dashboard/index.html, script.js, style.css, actions-dashboard.html, test/convention-bloc.test.js, test/convention-generer-ecran.test.js, test/convention-deposer.test.js (nouveau)
 Build refait : oui
 Commit : b78596d (code) et 23a1552 (tests)
@@ -1133,7 +1133,7 @@ Prompt : tâche 9.1b, contrôles dans l'ordre de la note, envoi par PATCH (PDF_s
 Note /5 : 5
 Ce qui allait : 5 contrôles dans l'ordre exact (vide, taille, extension, type, contenu %PDF-) ; un seul message, le bon ; une seule écriture PATCH ; message distinct pour un refus de droits (S9-4) ; relecture de secours ajoutée de sa propre initiative, comme pour la génération ; tous les appels réseau protégés par un délai, leçon de C51 bien appliquée ; aucune suppression de l'ancien fichier signé (S9-8).
 Ce que j'ai fait corriger : « Envoi en cours… » s'affichait avant même les contrôles du fichier, contraire à la note ; corrigé pour n'apparaître qu'après un fichier valide. 6 tests mis à jour, 2 ajoutés en conséquence.
-Tests : 717 tests, 4 échecs attendus, puis 719 passés, 0 échec (npm test). Vérifié à l'écran dans DEV7 : faux PDF (texte renommé) refusé directement sans jamais afficher « Envoi en cours… » ; vrai PDF déposé avec succès, état passé à « Signée ».
+Tests : 717 tests, 4 échecs attendus, puis 719 passés, 0 échec (npm test). Vérifié à l'écran dans le document DEV : faux PDF (texte renommé) refusé directement sans jamais afficher « Envoi en cours… » ; vrai PDF déposé avec succès, état passé à « Signée ».
 Fichiers modifiés : src/actions-dashboard/script.js, actions-dashboard.html, test/convention-deposer.test.js
 Build refait : oui
 Commit : 3f2a798 (tests) et 7763fed (code)
@@ -1148,7 +1148,7 @@ Prompt : tâche 9.1c (fermeture du parcours de dépôt), puis correction d'un ca
 Note /5 : 5
 Ce qui allait : fichier signé renommé au dépôt en Convention-signee-[dispositif]-[club]-[année].pdf, mêmes règles que le PDF généré (fonction commune conventionNomFichierAvec, pas de duplication) ; bouton « Voir la convention signée » à l'état « Signée », avant « Remplacer », même comportement que « Voir la convention », jamais verrouillé pendant un remplacement (S9-5) ; focus après un premier dépôt qui trouve maintenant un vrai bouton ; détail ajouté par dev-interface non demandé (bouton reconstruit avec son état verrouillé si le bloc est refait pendant l'ouverture) ; cas limite trouvé et corrigé : une année invalide (« abc », « 12 ») était recopiée telle quelle dans le nom du fichier, au lieu d'être omise comme pour un modèle sans année.
 Ce que j'ai fait corriger : rien en dehors de ce qui précède (le cas limite a été trouvé par une question de ma part, pas par un bug constaté à l'écran).
-Tests : 719 tests, 4 échecs attendus (état Signée, deux éléments au lieu d'un), puis 727 passés après la 9.1c, puis 729 passés après la correction de l'année invalide (npm test). Vérifié à l'écran dans DEV7 : bouton visible et fonctionnel, PDF signé ouvert, focus correct après un premier dépôt.
+Tests : 719 tests, 4 échecs attendus (état Signée, deux éléments au lieu d'un), puis 727 passés après la 9.1c, puis 729 passés après la correction de l'année invalide (npm test). Vérifié à l'écran dans le document DEV : bouton visible et fonctionnel, PDF signé ouvert, focus correct après un premier dépôt.
 Fichiers modifiés : src/actions-dashboard/script.js, actions-dashboard.html, test/convention-bloc.test.js, test/convention-deposer.test.js, test/convention-voir-signee.test.js (nouveau), test/convention-pdfmake.test.js
 Build refait : oui
 Commit : c79d9d2 et 6374f44 (9.1c) ; 6408060 et 119c34a (correction année invalide)
@@ -1166,7 +1166,7 @@ Tests : 729 passés avant correction, puis 733 passés après (4 tests ajoutés 
 Fichiers modifiés : src/actions-dashboard/script.js, actions-dashboard.html, test/convention-logos.test.js
 Build refait : oui
 Commit : a194073 (tests) et 07fbccf (code)
-Reste à faire (10.2) : vérifier les règles d'accès réelles dans DEV7/TEST (Modeles_convention en lecture seule hors propriétaires, ANS/anonyme sans accès) ; mettre à jour CLAUDE.md (écritures sur Conventions, pièces jointes non filtrées par table, jeton d'écriture utilisé aussi pour la lecture par nécessité).
+Reste à faire (10.2) : vérifier les règles d'accès réelles dans le document DEV/TEST (Modeles_convention en lecture seule hors propriétaires, ANS/anonyme sans accès) ; mettre à jour CLAUDE.md (écritures sur Conventions, pièces jointes non filtrées par table, jeton d'écriture utilisé aussi pour la lecture par nécessité).
 
 ## Tâche C56 — Évolution 1 : allègement de la fenêtre Convention
 
@@ -1185,7 +1185,7 @@ Ce qui a changé, résumé :
 - Pointillés du PDF doublés (28 → 56 points), sur demande du chef de projet.
 - Une maquette de référence (approximative, hors design system) a servi à cadrer les échanges avec le chef, puis a été intégrée au dépôt (docs/ux/maquette-convention-e1.html/.png) pour que les agents puissent la consulter ; plusieurs écarts entre elle et la note ont été tranchés un par un (sous-titre dans l'en-tête, pas de croix, ligne dépliante repliée par défaut, etc.), avant d'être eux-mêmes remplacés par la décision finale du bouton "Ajouter un contact".
 Ce que j'ai fait corriger en cours de route : bug Annee: null (grave, avant tout essai) ; grille à deux colonnes qui ne basculait pas (fausse alerte, cache navigateur) puis seuil réellement trop haut (vrai correctif) ; titres "Club"/"Agence" en double ; espace vide à droite (grille à trois colonnes jamais réduite à deux) ; espacements insuffisants (gap entre colonnes, champs du formulaire) ; phrase d'introduction erronée (deux fois) ; blocage de l'adresse du club oublié.
-Tests : plusieurs cycles sur la journée, de 733 (avant E1) à 765 puis 761 tests, 0 échec au final (npm test). Vérifié à l'écran par Hanta dans DEV7 : bouton Ajouter un contact, pointillés sur champ vide, bascule à deux colonnes sous 1100 px, encart Club sans poignée.
+Tests : plusieurs cycles sur la journée, de 733 (avant E1) à 765 puis 761 tests, 0 échec au final (npm test). Vérifié à l'écran par Hanta dans le document DEV : bouton Ajouter un contact, pointillés sur champ vide, bascule à deux colonnes sous 1100 px, encart Club sans poignée.
 Fichiers modifiés : src/actions-dashboard/script.js, style.css, actions-dashboard.html, 9 fichiers de test (dont convention-contact.test.js, nouveau),
 
 ## Tâche C57 — Évolution 2 : pop-up plein écran pour Voir, téléchargem#ent avec le bon nom
@@ -1205,7 +1205,7 @@ Ce qui a changé, résumé :
 - Vrai plein écran du navigateur étudié et écarté : dépend d'une autorisation que Grist devrait donner à l'iframe du widget, non garantie ; on reste sur le plein écran de l'espace du widget, fiable à coup sûr.
 - Audit de sécurité sur l'absence de sandbox de l'iframe : point mineur non bloquant, grâce au type du Blob toujours forcé à application/pdf ; 5 garde-fous appliqués (type forcé, src posé par JS, referrerpolicy, libération à la fermeture, pas de lien permanent exposant l'adresse).
 Ce que j'ai fait corriger en cours de route : bug du nom de fichier (UUID au lieu du vrai nom) diagnostiqué par le relecteur comme une limite structurelle des adresses blob: (pas un bug du code) ; plusieurs allers-retours de cadrage avec le chef de projet (taille de la pop-up, position des boutons, risque de survol d'adresse) avant de stabiliser la note.
-Tests : 761 tests avant l'évolution, 25 échecs attendus après le premier code, 783 passés au final (22 ajoutés), 0 échec (npm test). Le testeur a volontairement cassé le code 11 fois dans une copie jetable pour vérifier que ses tests détectent bien chaque régression. Vérifié à l'écran par Hanta dans DEV7 : pop-up plein écran sans bande visible, titre = nom du fichier, boutons en en-tête, téléchargement avec le bon nom, fermeture correcte (croix et Échap).
+Tests : 761 tests avant l'évolution, 25 échecs attendus après le premier code, 783 passés au final (22 ajoutés), 0 échec (npm test). Le testeur a volontairement cassé le code 11 fois dans une copie jetable pour vérifier que ses tests détectent bien chaque régression. Vérifié à l'écran par Hanta dans le document DEV : pop-up plein écran sans bande visible, titre = nom du fichier, boutons en en-tête, téléchargement avec le bon nom, fermeture correcte (croix et Échap).
 Fichiers modifiés : src/actions-dashboard/index.html, script.js, style.css, actions-dashboard.html, 6 fichiers de test, test/helpers/convention-popup.js (nouveau), docs/ux/convention.md, docs/backlog.md
 Build refait : oui
 Commit : bedf338 (code) et fe1b558 (tests)
@@ -1220,7 +1220,7 @@ Prompt : demande du chef de projet, « je souhaite que mes filtres du dashboard 
 Note /5 : sans objet
 Ce qui allait : filtres gardés en sessionStorage (perdus à la fermeture de l'onglet, pas au changement de page) ; clé séparée par document (DEV/TEST/PROD ne se mélangent jamais) ; chaque utilisateur garde ses propres filtres ; Réinitialiser efface aussi les filtres gardés ; un filtre devenu incohérent est ignoré au démarrage, avec le même nettoyage que les filtres dépendants DR → DD → agence ; tout accès à sessionStorage et à getDocName() protégé (try/catch), sans message à l'écran ni dans la console en cas d'échec
 Ce que j'ai fait corriger : rien, le code suivait les 5 décisions dès la première tâche
-Tests : 244 tests avant, 276 passés après (32 ajoutés), 0 échec (npm test). Vérifié à l'écran dans DEV7 : filtres conservés après un changement de page, Réinitialiser efface bien tout, pas de réapparition après
+Tests : 244 tests avant, 276 passés après (32 ajoutés), 0 échec (npm test). Vérifié à l'écran dans le document DEV : filtres conservés après un changement de page, Réinitialiser efface bien tout, pas de réapparition après
 Fichiers modifiés : src/actions-dashboard/script.js, actions-dashboard.html, test/helpers/widget.js, test/filtres-gardes.test.js (créé)
 Build refait : oui
 Commit : ee547d9 (code) et 9fd8fd3 (tests) sur feature/conserver-filtres
@@ -1240,11 +1240,11 @@ Ce qui a changé, résumé :
 - Champs vides du document Word : REVIREMENT en cours de journée. Essayé d'abord un surlignage jaune pour les données Grist et un soulignement sans couleur pour les zones manuscrites ("Fait à…", etc.), avant de tout simplifier en un seul traitement uniforme : des pointillés (56 points), SANS AUCUNE couleur, pour tous les champs vides, exactement comme pour le PDF. Décision finale motivée par la priorité du chef de projet : rester le plus proche possible des habitudes déjà connues des agents.
 - Bouton "Déposer la convention signée" devient permanent : visible aussi aux états "À générer" et "Sans modèle", pas seulement "Générée". Le dépôt crée la ligne Conventions si besoin (Action seulement, jamais DR/DD/Modele/Annee).
 - Bug trouvé et corrigé avant tout code : le nom de fichier doit lire l'année depuis Actions.Campagne, jamais depuis Conventions.Annee (qui reste vide après un dépôt libre).
-- Bug de chargement trouvé et corrigé après un premier essai en DEV7 : le fichier dist/index.umd.cjs a un type MIME refusé par les navigateurs ; remplacé par dist/index.iife.js (le bundle navigateur officiellement documenté par docx).
+- Bug de chargement trouvé et corrigé après un premier essai dans le document DEV : le fichier dist/index.umd.cjs a un type MIME refusé par les navigateurs ; remplacé par dist/index.iife.js (le bundle navigateur officiellement documenté par docx).
 - Métadonnées du document (auteur, titre) fixées à des valeurs neutres, jamais de donnée personnelle. Les dates réelles de création/modification ne sont pas fixées : confirmé sans risque RGPD.
 - Le fichier SIGNÉ reste exclusivement un PDF (scan), aucun changement sur son contrôle.
 Ce que j'ai fait corriger en cours de route : étude de faisabilité comparant 3 bibliothèques (docx retenue, gratuite et active) ; audit de sécurité favorable sous conditions ; bug du mauvais fichier de chargement (MIME refusé), diagnostiqué depuis la console du navigateur ; essai d'une distinction surlignage/soulignement, abandonnée au profit de pointillés uniformes, pour coller au plus près des habitudes des agents ; phrase d'aide du dépôt libre retirée (jugée inutile).
-Tests : 815 tests avant l'évolution, plusieurs cycles au fil des ajustements, 915 tests au final, 0 échec (npm test). Le testeur a cassé le code à de nombreuses reprises dans des copies jetables pour vérifier que ses tests détectent bien chaque régression (34/34 puis 6/6 lors du revirement final). Vérifié à l'écran par Hanta dans DEV7 : document Word généré et ouvert (titre, logos, pointillés, police Arial, marges, signatures, tous corrects).
+Tests : 815 tests avant l'évolution, plusieurs cycles au fil des ajustements, 915 tests au final, 0 échec (npm test). Le testeur a cassé le code à de nombreuses reprises dans des copies jetables pour vérifier que ses tests détectent bien chaque régression (34/34 puis 6/6 lors du revirement final). Vérifié à l'écran par Hanta dans le document DEV : document Word généré et ouvert (titre, logos, pointillés, police Arial, marges, signatures, tous corrects).
 Fichiers modifiés : src/actions-dashboard/script.js, actions-dashboard.html, 14 fichiers de test (existants et nouveaux), test/helpers/docx.js (nouveau), docs/ux/convention.md, docs/backlog.md
 Build refait : oui
 Commit : 11d6a3a (tests finaux), 2c35460 (code final), d36e741 et 5da8d34 (version intermédiaire avec surlignage), 54ec7d5, 9c956f8 (backlog)
@@ -1253,11 +1253,11 @@ Reste à faire : vérifier manuellement dans Grist si les 3 modèles officiels c
 Ajustements finaux (07/11, après premier essai utilisateur) :
 - E3-26/E3-29 : la phrase d'aide à l'état "Générée" était trop longue et contradictoire (invitait à la fois à modifier dans Word et à compléter à la main après impression). Simplifiée pour les deux formats (Word et ancien PDF) : il ne reste que "Convention générée le [date].", sur le même modèle que l'état "Signée".
 - E3-27 : bug visuel corrigé, un espace vide permanent restait en haut du bloc Convention (marge négative inefficace dans une grille CSS). Corrigé avec display:none sur les deux conteneurs vides via :empty.
-- E3-28 : étiquette affichée de Conventions.PDF_genere changée en "Docx/PDF généré" dans Grist (DEV7 et TEST), nom technique inchangé pour ne casser aucun autre widget du Partenariat simplifié. Description ajoutée sur la colonne pour expliquer ce choix.
+- E3-28 : étiquette affichée de Conventions.PDF_genere changée en "Docx/PDF généré" dans Grist (document DEV et TEST), nom technique inchangé pour ne casser aucun autre widget du Partenariat simplifié. Description ajoutée sur la colonne pour expliquer ce choix.
 Tests : 915 tests, 0 échec après ces trois ajustements.
-Vérifié à l'écran par Hanta dans DEV7 : plus d'espace vide, phrase courte, ligne Format toujours présente.
+Vérifié à l'écran par Hanta dans le document DEV : plus d'espace vide, phrase courte, ligne Format toujours présente.
 Commit : 94d181a (tests), 3fe46ea (code), d8e87a8 (note UX).
-Ajustement supplémentaire (07/11, demande de Pierre après test) :
+Ajustement supplémentaire (07/11, demande du chef de projet après test) :
 - E3-31/E3-32 : le bouton "Télécharger" du bloc, à l'état "Signée", est retiré (redondant avec le "Télécharger" déjà présent dans l'en-tête de la pop-up "Voir la convention signée"). Il partageait 5 fonctions avec le bouton "Télécharger la convention" (état "Générée") via un paramètre "signee" : retrait complet du paramètre, pas seulement de l'appel, pour ne laisser aucun code mort. "Remplacer le fichier signé" et le "Télécharger" de la pop-up restent inchangés.
 Tests : 913 tests, 0 échec (2 tests retirés, devenus obsolètes).
 Vérifié sur TEST par Hanta : le bloc à l'état Signée n'affiche plus que "Voir la convention signée" et "Remplacer le fichier signé" ; la pop-up et son téléchargement fonctionnent normalement.
@@ -1313,7 +1313,7 @@ Ce qui a changé, résumé :
 - Widget actions-dashboard (première écriture dans Structures) : résumé compact dans la carte "Club" de la fiche action (phrase d'état + bouton "Gérer l'assurance", toujours présent), ouvre le même pop-up que clubs.
 - "Voir l'attestation" (clubs) : pop-up plein écran intégré au widget, sur le modèle de "Voir la convention signée", suite à un retour de Pierre (l'ouverture en nouvel onglet exposait une adresse technique blob:).
 - Calcul de l'état : jour d'expiration inclus, fuseau Paris, fichier sans date traité comme expiré. Dupliqué à l'identique dans les deux widgets.
-Tests : 913 tests, 0 échec. Vérifié à l'écran par Hanta dans DEV7, puis par Pierre sur TEST (deux retours corrigés : cadre du champ fichier, pop-up pour Voir l'attestation).
+Tests : 913 tests, 0 échec. Vérifié à l'écran par Hanta dans le document DEV, puis par Pierre sur TEST (deux retours corrigés : cadre du champ fichier, pop-up pour Voir l'attestation).
 Fichiers modifiés : src/clubs/script.js, src/clubs/index.html, src/clubs/style.css, clubs.html, src/actions-dashboard/script.js, src/actions-dashboard/index.html, src/actions-dashboard/style.css, actions-dashboard.html, docs/ux/assurance-rc-pro.md (nouveau), docs/backlog.md
 Build refait : oui
 Publié sur TEST : 17/11/2026, fusionné avec feature/contacts-une-ligne.
@@ -1388,7 +1388,7 @@ Ce qui a changé, résumé :
 - Détection automatique de l'environnement (PROD ou TEST) à l'ouverture du widget clubs, pour utiliser directement la bonne adresse fixe du tableau de bord, sans jamais demander la saisie manuelle dans ces deux cas.
 - Erreur découverte en testant avec un collègue : grist.docApi.getDocName() renvoie l'identifiant technique du document, pas son nom lisible. La détection comparait d'abord à des noms lisibles ("Partenariat Simplifié"), ce qui ne fonctionnait jamais. Corrigée pour comparer aux identifiants techniques réels.
 - Les deux adresses fixes ont aussi été complétées avec ?style=singlePage, après un second test réel qui a montré que la redirection automatique faisait perdre l'affichage plein écran.
-- Si le document n'est ni PROD ni TEST (DEV7, ou un futur environnement), le comportement habituel est gardé (saisie manuelle, stockage dans le navigateur), sans rien casser.
+- Si le document n'est ni PROD ni TEST (document DEV, ou un futur environnement), le comportement habituel est gardé (saisie manuelle, stockage dans le navigateur), sans rien casser.
 Ce qui a pris du temps : deux erreurs trouvées seulement après des tests réels avec un collègue et avec Pierre, non détectables par les tests automatisés (ils ne peuvent pas simuler le vrai getDocName() de Grist ni le comportement réel du navigateur).
 Tests : 913 tests, 0 échec (fonctionnalité non couverte par des tests automatisés, car elle dépend de l'environnement Grist réel au moment de l'exécution).
 Fichiers modifiés : src/clubs/script.js, clubs.html, docs/backlog.md
@@ -1405,7 +1405,7 @@ Prompt : demande d'un DR, "En tant que DR je veux voir facilement si les codes o
 
 Note /5 : sans objet
 Ce qui a changé, résumé :
-- Cadrage : la colonne Actions.Code_MEE (Texte) existe déjà et le widget la lit déjà. Aucune colonne ni règle d'accès à créer. Règles de la table Actions vérifiées dans DEV7 : aucune règle propre à Code_MEE.
+- Cadrage : la colonne Actions.Code_MEE (Texte) existe déjà et le widget la lit déjà. Aucune colonne ni règle d'accès à créer. Règles de la table Actions vérifiées dans le document DEV : aucune règle propre à Code_MEE.
 - Décisions : colonne MEE entre Agence et Club, tiret si vide (espaces seuls = vide) ; tri numérique, actions sans code toujours en fin ; filtre code exact (sans tenir compte des majuscules ni des espaces autour), appliqué sur Entrée ou loupe comme Osiris ; case "Sans code MEE" qui vide et désactive le champ ; filtre gardé pendant la session et effacé par Réinitialiser ; colonne et filtre cachés si Code_MEE est absente ; export CSV avec la colonne MEE en valeur brute.
 - Note UX docs/ux/filtre-code-mee.md validée par Hanta le 20/11/2026.
 - Décision de Hanta (20/11/2026) : à l'export, un code fait seulement d'espaces sort tel quel (règle de Pierre : données telles quelles) ; la case est vide seulement quand il n'y a rien dans Grist.
@@ -1415,6 +1415,28 @@ Tests : lancés par Hanta, 1089 tests, 0 échec après les tâches 2 à 6 (aucun
 Fichiers modifiés : docs/backlog.md, docs/ux/filtre-code-mee.md (nouveau), src/actions-dashboard/script.js, src/actions-dashboard/index.html, src/actions-dashboard/style.css, actions-dashboard.html, test/code-mee.test.js (nouveau), test/code-mee-ecran.test.js (nouveau), README.md, CLAUDE.md, docs/tests/cas-de-test-filtre-code-mee.md (nouveau), docs/tests/cas-de-test-filtre-code-mee.tsv (nouveau), .claude/agents/recetteur.md
 Build refait : oui
 Commits : 0642df2 (backlog E10), 19834f8 (tâche 1, note UX), f92d6ca (tâche 2, code MEE vide), 5a3984d (tâche 3, filtre), 526e354 (tâche 4, conservation), ec46eff (tâche 5, tri numérique), dbd0c53 (tâche 6, export CSV), 32f2e7a (tâche 7, tests des données), 7cbbc98 (tâche 8, colonne MEE), 8e1fb9b (tâche 9, filtre à l'écran), 49328d0 (tâche 10, tests des écrans), e23507a (tâche 11, documentation), c4c47a8 (tâche 12, cas de recette), d0bf0bd (cas de recette alignés sur le fichier Excel), d1b0442 (agent recetteur, règle V et parcours courts)
-Publié sur TEST : 21/11/2026, commit 65dd4d1, par une branche temporaire (fusion « ours » de preview/main, contenu identique à feature/filtre-code-mee, vérifié par git diff --stat). Structure de TEST vérifiée par Hanta : colonne Code MEE présente, mêmes règles d'accès que DEV7.
+Publié sur TEST : 21/11/2026, commit 65dd4d1, par une branche temporaire (fusion « ours » de preview/main, contenu identique à feature/filtre-code-mee, vérifié par git diff --stat). Structure de TEST vérifiée par Hanta : colonne Code MEE présente, mêmes règles d'accès que le document DEV.
 Reste à faire avant la PROD : rien. Recette jouée par Jean-Louis en TEST le 25/11/2026 : MEE-P-01 et MEE-P-02 OK (les guillemets autour des champs du CSV sont le format CSV normal, accepté). Validé par Pierre. À montrer à Pierre (hors de ce sprint) : l'export CSV du tableau de bord n'est pas entièrement « tel quel » (apostrophe anti-formule devant les valeurs qui commencent par = + - @, dates au format écran, montants arrondis à l'euro). À documenter : test/code-mee-ecran.test.js a son propre petit chargeur, car test/helpers/widget.js ne gère pas querySelectorAll.
 Mise en PROD : 27/11/2026, par pull request de feature/filtre-code-mee vers main. Structure de PROD vérifiée par Hanta : colonne Code MEE présente, mêmes règles d'accès que TEST. 1150 tests, 0 échec avant la fusion.
+
+## Tâche 36 — Sprint E11 : Profil Agence (tableau de bord)
+
+Date : 30/11-01/12/2026
+Agents : chef-de-projet (analyse et découpage), auditeur-securite (audit des règles d'accès existantes), designer-ux (note UX), dev-backend (détection, enregistrement de la fiche, données de l'ajout, retours à la ligne, profil gardé), dev-interface (fiche, bloc Financement, fenêtre d'ajout, filtres, message « aucune action »), testeur (tests de chaque tâche de code), relecteur (relecture de la branche), documentaliste (documentation), Claude sans agent (enregistrement des décisions).
+Prompt : demande du chef de projet, « En tant qu'agence, je souhaite gérer mes actions : je vois les actions affectées à mon agence ; je peux modifier une action sauf l'affectation à une agence et le financement ; je peux ajouter une action, automatiquement affectée à mon agence ; je ne peux pas supprimer une action ». Les boutons non autorisés sont masqués.
+
+Note /5 : sans objet
+Ce qui a changé, résumé :
+- Décisions de Hanta : valeur de profil « FT Agence » ; un utilisateur = un seul profil, rattaché à une seule agence ; boutons non autorisés masqués (pas grisés) ; les droits sont décidés par Grist, jamais par le widget ; Financement en lecture seule ; statuts « Annulée » et « Non retenue » autorisés, corbeille interdite ; deux textes d'aide retirés.
+- Nouveau profil « FT Agence » reconnu par le tableau de bord ; le dernier profil reconnu est gardé si la relecture de la personne échoue.
+- L'agence voit ses actions, sans les filtres DR, DD et Agence, avec un message quand elle n'en a aucune. Elle peut modifier une action (agence affichée en texte, Financement en consultation) et en ajouter une, affectée à son agence. Elle ne peut pas la supprimer.
+- Document DEV préparé (profil, colonnes, règles, compte de test). Détail dans un document privé hors dépôt.
+Ce qui a pris du temps : définir ce que veut dire « financement » (tout le bloc) et repérer que « supprimer » une action veut dire la mettre à la corbeille ; le blocage des écritures par Grist avec des règles de colonnes ; le choix de masquer plutôt que griser ; la liste des clubs limitée par les droits ; les tests périmés après chaque affichage en lecture seule.
+Tests : 1150 au départ, 1565 à la fin, 0 échec, aucun test « à faire ». Fichiers de test créés : test/profil-agence.test.js, test/profil-agence-enregistrement.test.js, test/profil-agence-ajout.test.js, test/profil-agence-filtres.test.js, test/profil-agence-liste-vide.test.js, test/profil-agence-relecture.test.js, test/export-csv-protection.test.js.
+Fichiers modifiés : CLAUDE.md, README.md, REVIEW_LOG.md, actions-dashboard.html, docs/backlog.md, docs/ux/profil-agence.md (nouveau), src/actions-dashboard/script.js, src/actions-dashboard/style.css, test/export-csv-protection.test.js (nouveau), test/profil-agence-ajout.test.js (nouveau), test/profil-agence-enregistrement.test.js (nouveau), test/profil-agence-filtres.test.js (nouveau), test/profil-agence-liste-vide.test.js (nouveau), test/profil-agence-relecture.test.js (nouveau), test/profil-agence.test.js (nouveau)
+Build refait : oui
+Commits : 32cafa4 (sprint regroupé avant publication).
+Publié sur TEST : non
+Reste à faire avant la PROD : recette avec un vrai compte non propriétaire ; reporter la structure et les règles dans TEST puis PROD ; validation du chef de projet ; modèle de données et fiches de documentation technique.
+Mise en PROD : non
+Recette TEST du profil Agence : 9 parcours à jouer OK (Testeur 1) ; 1 anomalie au premier passage (convention, année absente), corrigée puis rejouée OK ; 8 cas déjà vérifiés en DEV. Carnet : docs/tests/cas-de-test-profil-agence.tsv et .md. Essais de sécurité E13 à E16 : OK. Essais plus poussés (pièces jointes d'une autre agence) : reportés en fin de projet.

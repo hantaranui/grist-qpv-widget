@@ -60,7 +60,30 @@ const CONVENTION_MISE_EN_PAGE_DOCX = {
 // vide dans load(), comme toutes les autres.
 // Campagnes sert au sous-titre de la fenetre Convention (Actions.Campagne est une reference
 // vers Campagnes.Campagne, le texte de l'annee).
-const TABLES = ['Actions', 'Cofinancements', 'Agences', 'DD', 'DR', 'Structures', 'Dispositifs', 'Federations', 'Financements', 'Financeurs', 'Reponses_AAP', 'Contacts', 'Conventions', 'Modeles_convention', 'Campagnes'];
+// Utilisateurs sert seulement a savoir qui regarde (voir reconnaitrePersonne) : son contenu
+// n'est pas garde dans state.raw.
+
+// ---- Personne connectee : table, colonnes et valeurs, au meme endroit ----
+const TABLE_UTILISATEURS = 'Utilisateurs';
+const UTILISATEUR_COL_EMAIL = 'Email';
+const UTILISATEUR_COL_PROFIL = 'Profil';
+const UTILISATEUR_COL_AGENCE = 'Agence'; // Reference vers Agences
+// Valeur de Utilisateurs.Profil pour un compte d'agence.
+const PROFIL_AGENCE = 'FT Agence';
+// Champs de la table Actions que la fiche n'envoie JAMAIS a l'enregistrement quand la
+// personne est une agence. La liste est ecrite ici seulement :
+// operationsEnregistrementFiche s'en sert pour retirer ces champs de ce qui est envoye.
+// Pour une agence, la fiche n'ecrit rien non plus dans la table Cofinancements.
+const CHAMPS_JAMAIS_ENVOYES_AGENCE = ['Agence', 'Budget', 'Ouvert_au_financement', 'Club', 'Corbeille'];
+// Valeur rendue quand une information n'est pas connue (rien n'est devine).
+const PERSONNE_INCONNU = 'inconnu';
+
+// Export CSV : une cellule TEXTE dont le premier caractere est dans cette liste recoit une
+// apostrophe devant (protection contre l'interpretation d'une cellule comme formule par un
+// tableur). \t = tabulation, \r = retour chariot, \n = saut de ligne.
+const CSV_PREMIERS_CARACTERES_NEUTRALISES = ['=', '+', '-', '@', '\t', '\r', '\n'];
+
+const TABLES = ['Actions', 'Cofinancements', 'Agences', 'DD', 'DR', 'Structures', 'Dispositifs', 'Federations', 'Financements', 'Financeurs', 'Reponses_AAP', 'Contacts', 'Conventions', 'Modeles_convention', 'Campagnes', TABLE_UTILISATEURS];
 
 // Table des clubs (Actions.Club y renvoie). Meme nom que dans le widget clubs.
 const TABLE_CLUBS = 'Structures';
@@ -141,6 +164,13 @@ const FILTERS = [
 const SEARCHABLE_FILTERS = new Set(['agency', 'club', 'federation', 'dd']);
 const TEXT_FILTERS = new Set(['osiris']);
 const FINANCEMENT_STATES = ['100% financé', 'Partiellement financé', 'Non financé'];
+// Filtres qu'un compte d'agence ne voit pas (cles de FILTERS).
+const FILTRES_MASQUES_AGENCE = ['dr', 'dd', 'agency'];
+
+// Messages de la liste vide. Le premier est le meme texte que dans index.html
+// (element « empty ») : si l'un change, changer l'autre.
+const MESSAGE_AUCUN_RESULTAT = 'Aucune action ne correspond aux filtres.';
+const MESSAGE_AGENCE_SANS_ACTION = 'Aucune action pour votre agence pour le moment.';
 
 // ---- Filtre Code MEE (Sprint E10) : clés de state.filters et valeur de la case ----
 // Deux clés, car le code tapé et la case sont deux réglages distincts.
@@ -171,7 +201,52 @@ const TRI_STATUT_DEPARTAGE = {
 const TRI_VALEUR_VIDE_PLACE = 1;
 const TRI_STATUT_INCONNU_PLACE = 1;
 
-const state = { raw: {}, tablesRefusees: [], actions: [], filters: {}, statusChoices: [], publicChoices: [], formatChoices: [], raisonChoices: [], summaryOpen: false, filtersOpen: false, federationOthersOpen: false, sort: {}, view: 'dashboard', editingId: null, addActionOpen: false, deleteOpen: false, conventionOpen: false, conventionPdfOpen: false };
+const state = { raw: {}, tablesRefusees: [], actions: [], actionsChargees: false,filters: {}, statusChoices: [], publicChoices: [], formatChoices: [], raisonChoices: [], summaryOpen: false, filtersOpen: false, federationOthersOpen: false, sort: {}, view: 'dashboard', editingId: null, addActionOpen: false, deleteOpen: false, conventionOpen: false, conventionPdfOpen: false, personne: {profil: PERSONNE_INCONNU, agenceId: PERSONNE_INCONNU} };
+
+// Dit qui regarde, a partir des lignes de la table Utilisateurs (format rendu par rows()).
+// Renvoie toujours {profil, agenceId}, sans l'adresse e-mail ni aucune autre information :
+//   - profil : la valeur de la colonne Profil, ou PERSONNE_INCONNU ;
+//   - agenceId : l'identifiant de l'agence (nombre) pour un profil PROFIL_AGENCE qui en a une,
+//     sinon PERSONNE_INCONNU.
+// La personne n'est reconnue que si UNE SEULE ligne a une adresse e-mail lisible. Ce resultat
+// ne donne aucun droit : il sert seulement a adapter l'affichage.
+function reconnaitrePersonne(lignes) {
+  const inconnue = {profil: PERSONNE_INCONNU, agenceId: PERSONNE_INCONNU};
+  const avecEmail = (Array.isArray(lignes) ? lignes : []).filter(ligne => {
+    const email = ligne[UTILISATEUR_COL_EMAIL];
+    return typeof email === 'string' && email.indexOf('@') > 0;
+  });
+  if (avecEmail.length !== 1) return inconnue;
+  const ligne = avecEmail[0];
+  // Une colonne absente du document : on ne conclut rien.
+  if (!(UTILISATEUR_COL_PROFIL in ligne) || !(UTILISATEUR_COL_AGENCE in ligne)) return inconnue;
+  const profil = ligne[UTILISATEUR_COL_PROFIL];
+  if (typeof profil !== 'string' || !profil) return inconnue;
+  const agence = ligne[UTILISATEUR_COL_AGENCE];
+  // Dans Grist, une reference vide vaut 0.
+  const agenceConnue = profil === PROFIL_AGENCE && Number.isInteger(agence) && agence > 0;
+  return {profil, agenceId: agenceConnue ? agence : PERSONNE_INCONNU};
+}
+
+// Dit quelle personne retenir apres une lecture de la table Utilisateurs.
+//   - precedente : le resultat retenu jusque-la ({profil, agenceId}) ;
+//   - lignes : les lignes qui viennent d'etre lues (format rendu par rows()) ;
+//   - lectureEnEchec : vrai si Grist n'a pas laisse lire la table.
+// Si la lecture est en echec (table non lue, ou une des trois colonnes absente des lignes)
+// et qu'un profil avait deja ete reconnu, on garde ce profil et son agence.
+// Dans tous les autres cas, c'est le nouveau resultat qui compte, meme « inconnu ».
+// Une table lue mais sans aucune ligne est une lecture reussie.
+function personneApresLecture(precedente, lignes, lectureEnEchec) {
+  const colonnes = [UTILISATEUR_COL_EMAIL, UTILISATEUR_COL_PROFIL, UTILISATEUR_COL_AGENCE];
+  const colonneAbsente = (Array.isArray(lignes) ? lignes : [])
+    .some(ligne => colonnes.some(colonne => !(colonne in ligne)));
+  const echec = lectureEnEchec || colonneAbsente;
+  if (echec && precedente.profil !== PERSONNE_INCONNU) {
+    // On ne recopie que ces deux informations.
+    return {profil: precedente.profil, agenceId: precedente.agenceId};
+  }
+  return reconnaitrePersonne(lignes);
+}
 
 // Conservation des filtres le temps de la session (tant que l'onglet reste
 // ouvert) : quand on quitte la page puis qu'on y revient, Grist recharge le
@@ -215,6 +290,15 @@ function effacerFiltresGardes() {
   }
 }
 
+// Les filtres proposes a la personne connectee, dans l'ordre de FILTERS. Sert a la fois
+// a dessiner les filtres et a relire les filtres gardes : un filtre qui n'est pas
+// affiche ne peut donc jamais agir sur la liste. Pour un compte d'agence (meme test que
+// dans renderEdit et saveEdit), ceux de FILTRES_MASQUES_AGENCE sont retires.
+function filtresVisibles() {
+  if (state.personne.profil !== PROFIL_AGENCE) return FILTERS;
+  return FILTERS.filter(([key]) => !FILTRES_MASQUES_AGENCE.includes(key));
+}
+
 // Appelee au demarrage, une fois les donnees chargees (optionsFor en a besoin).
 // Garde seulement les filtres qui correspondent encore a quelque chose.
 async function restaurerFiltres() {
@@ -235,7 +319,9 @@ async function restaurerFiltres() {
   if (!gardes || typeof gardes !== 'object' || Array.isArray(gardes)) return;
   // On suit l'ordre de FILTERS (dr avant dd avant agence) : chaque filtre est
   // verifie avec les precedents deja acceptes, comme optionsFor le fait.
-  FILTERS.forEach(([key]) => {
+  // Un filtre non propose a cette personne n'est pas relu : le sauverFiltres() de la
+  // fin de fonction le retire alors du stockage.
+  filtresVisibles().forEach(([key]) => {
     const valeur = gardes[key];
     if (typeof valeur !== 'string' || !valeur) return;
     if (TEXT_FILTERS.has(key) || optionsFor(key).includes(valeur)) state.filters[key] = valeur;
@@ -349,7 +435,13 @@ async function load() {
         return [table, []];
       }
     }));
-    state.raw = Object.fromEntries(data);
+    const tables = Object.fromEntries(data);
+    // La personne est relue a chaque chargement ; en cas d'echec de lecture, le dernier
+    // profil reconnu est garde (voir personneApresLecture). Les lignes lues sont ensuite
+    // videes : aucune donnee personnelle de cette table ne reste en memoire dans state.
+    state.personne = personneApresLecture(state.personne, tables[TABLE_UTILISATEURS], refusees.includes(TABLE_UTILISATEURS));
+    tables[TABLE_UTILISATEURS] = [];
+    state.raw = tables;
     state.tablesRefusees = refusees;
     state.statusChoices = await loadColumnChoices('Actions', 'Statut');
     state.publicChoices = await loadColumnChoices('Actions', 'Public');
@@ -357,11 +449,15 @@ async function load() {
     // Raisons de refus (statut « Non retenu ») : lues dans Grist, jamais écrites en dur.
     state.raisonChoices = await loadColumnChoices('Actions', 'Raison_du_refus');
     state.actions = buildActions(state.raw);
+    // A partir d'ici, une liste vide veut vraiment dire « aucune action ».
+    state.actionsChargees = true;
     await restaurerFiltres();
     restaurerTri();
     ouvrirActionDemandee();
     render();
   } catch (error) {
+    // Lecture en echec : le message d'erreur ci-dessous ne doit pas etre remplace.
+    state.actionsChargees = false;
     document.getElementById('rows').innerHTML = '';
     document.getElementById('empty').classList.remove('is-hidden');
     document.getElementById('empty').textContent = "Impossible de lire les tables Grist. Vérifiez que le widget a l'accès complet.";
@@ -638,7 +734,9 @@ function renderFilters() {
   document.getElementById('filtersSection').classList.toggle('is-collapsed', !state.filtersOpen);
   document.getElementById('layout').classList.toggle('filters-collapsed', !state.filtersOpen);
   buttonLabel('toggleFilters', state.filtersOpen ? 'Replier' : 'Déplier');
-  container.innerHTML = FILTERS.map(([key, label, tous]) => {
+  // Un filtre non propose n'est pas cree du tout : ni visible, ni atteignable au
+  // clavier, ni lu. Les ecouteurs plus bas ne visent que les elements crees ici.
+  container.innerHTML = filtresVisibles().map(([key, label, tous]) => {
     const selected = state.filters[key] || '';
     if (TEXT_FILTERS.has(key)) {
       const champOsiris = `<div class="filter-field">
@@ -875,10 +973,28 @@ function renderSummary(actions) {
   });
 }
 
+// Choisit le texte de la liste vide pour un compte d'agence. Pour les autres profils,
+// pendant le chargement et tant que le profil n'est pas connu, on ne touche a rien.
+// state.actions est la liste COMPLETE (avant les filtres). Si la table Actions n'a pas
+// pu etre lue, on ne peut pas affirmer qu'il n'y a aucune action.
+function afficherMessageListeVide(empty) {
+  if (state.personne.profil !== PROFIL_AGENCE || !state.actionsChargees) return;
+  const sansAction = state.actions.length === 0 && !state.tablesRefusees.includes('Actions');
+  empty.textContent = sansAction ? MESSAGE_AGENCE_SANS_ACTION : MESSAGE_AUCUN_RESULTAT;
+  // Annonce aux lecteurs d'ecran, dans la zone deja presente dans la page (aussi
+  // utilisee par l'assurance RC Pro). On n'ecrit qu'une fois, pour que le message ne
+  // soit pas relu a chaque affichage, et on l'efface des qu'il n'est plus vrai.
+  const zone = document.getElementById('rcProStatus');
+  if (!zone) return;
+  if (sansAction && zone.textContent !== MESSAGE_AGENCE_SANS_ACTION) zone.textContent = MESSAGE_AGENCE_SANS_ACTION;
+  else if (!sansAction && zone.textContent === MESSAGE_AGENCE_SANS_ACTION) zone.textContent = '';
+}
+
 function renderRows(actions) {
   const tbody = document.getElementById('rows');
   const empty = document.getElementById('empty');
   empty.classList.toggle('is-hidden', actions.length > 0);
+  afficherMessageListeVide(empty);
   // Colonne MEE : visible seulement si la colonne Code_MEE existe dans Grist.
   // Le <col> et l'en-tête sont dans index.html, cachés au départ (is-hidden).
   const avecMee = hasCodeMee();
@@ -921,13 +1037,18 @@ function renderEdit() {
   const publicChoices = withExistingValues(state.publicChoices, state.actions.flatMap(item => item.publicChoices));
   const total = action.financeurs.reduce((sum, item) => sum + item.montant, 0);
   const editView = document.getElementById('editView');
+  // Compte d'agence (meme test que dans saveEdit) : la fiche n'a pas de bouton « Supprimer »,
+  // l'agence de l'action est ecrite en texte au lieu d'une liste deroulante et le bloc
+  // Financement est en consultation (voir financeLectureHtml). Les elements retires ne sont
+  // pas crees du tout : ni visibles, ni atteignables au clavier, ni lus.
+  const estAgence = state.personne.profil === PROFIL_AGENCE;
   editView.innerHTML = `
   <div class="edit-panel">
     <header class="edit-header">
       <div class="edit-header-title">
       <h1 id="editHeading">${escapeHtml(action.nomComplet || 'Modifier une action')}</h1>
       </div>
-      <div class="edit-header-actions"><button type="button" class="btn btn-primary btn-supprimer" id="deleteAction"><span class="btn-content">Supprimer</span></button><button type="button" class="btn btn-secondary" id="cancelEdit"><span class="btn-content">Annuler</span></button><button class="btn btn-primary" type="submit" form="editForm" id="saveEdit"><span class="btn-content">Enregistrer</span></button></div>
+      <div class="edit-header-actions">${estAgence ? '' : '<button type="button" class="btn btn-primary btn-supprimer" id="deleteAction"><span class="btn-content">Supprimer</span></button>'}<button type="button" class="btn btn-secondary" id="cancelEdit"><span class="btn-content">Annuler</span></button><button class="btn btn-primary" type="submit" form="editForm" id="saveEdit"><span class="btn-content">Enregistrer</span></button></div>
     </header>
     <div class="alert alert-error edit-message is-hidden" id="editMessage" role="alert" aria-live="assertive"><p class="alert-content"></p></div>
     <form id="editForm">
@@ -951,9 +1072,10 @@ function renderEdit() {
           <section class="edit-card">
             <div class="section-head"><span>Agence</span></div>
           <div class="edit-fields">
-            <div class="edit-field"><label class="form-label" for="editAgency">Agence</label><select class="form-control" id="editAgency" name="editAgency">${referenceOptions(state.raw.Agences, action.agencyId, item => item.Libelle_agence || item.Code_Aurore || '', 'Choisir une agence')}</select></div>
+            ${estAgence ? '' : `<div class="edit-field"><label class="form-label" for="editAgency">Agence</label><select class="form-control" id="editAgency" name="editAgency">${referenceOptions(state.raw.Agences, action.agencyId, item => item.Libelle_agence || item.Code_Aurore || '', 'Choisir une agence')}</select></div>`}
             <div class="agency-summary">
-              <div><strong>DD :</strong> <span id="editDd">${escapeHtml(action.dd)}</span></div>
+              ${estAgence ? `<div><strong>Agence :</strong> <span>${escapeHtml(action.agency || 'non renseignée')}</span></div>
+              ` : ''}<div><strong>DD :</strong> <span id="editDd">${escapeHtml(action.dd)}</span></div>
               <div><strong>DR :</strong> <span id="editDr">${escapeHtml(action.dr)}</span></div>
             </div>
           </div>
@@ -984,9 +1106,9 @@ function renderEdit() {
             </div>
           </div>
         </section>
-        <section class="edit-card finance-card">
-          <div class="section-head"><span>Financement</span><div class="finance-summary"><span>Financé : <strong id="editFinanced">${formatEuro(total)}</strong></span><span class="progress finance-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100, action.budget ? Math.round(total / action.budget * 100) : 0)}" aria-label="Part du budget couverte"><i class="progress-bar" id="editProgress" style="width:${Math.min(100, action.budget ? Math.round(total / action.budget * 100) : 0)}%"></i></span><span>Reste à financer : <strong id="editRemaining">${formatEuro(Math.max(0, action.budget - total))}</strong></span></div></div>
-          <div class="finance-open">
+        <section class="edit-card finance-card"${estAgence ? ' aria-labelledby="financeTitle"' : ''}>
+          <div class="section-head"><span${estAgence ? ' id="financeTitle"' : ''}>Financement</span><div class="finance-summary"><span>Financé : <strong id="editFinanced">${formatEuro(total)}</strong></span><span class="progress finance-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100, action.budget ? Math.round(total / action.budget * 100) : 0)}" aria-label="Part du budget couverte"><i class="progress-bar" id="editProgress" style="width:${Math.min(100, action.budget ? Math.round(total / action.budget * 100) : 0)}%"></i></span><span>Reste à financer : <strong id="editRemaining">${formatEuro(Math.max(0, action.budget - total))}</strong></span></div></div>
+          ${estAgence ? financeLectureHtml(action) : `<div class="finance-open">
             <div class="edit-field finance-budget"><label class="form-label" for="editBudget">Budget total (€)</label><input class="form-control" id="editBudget" name="editBudget" type="number" min="0" value="${Math.round(action.budget)}"></div>
             <div class="form-check with-checked-bg finance-open-option"><input class="form-check-input" type="checkbox" id="editOpenToFunding" name="editOpenToFunding"${action.ouvertAuFinancement ? ' checked' : ''}><label class="form-check-label" for="editOpenToFunding">Ouvert au financement</label></div>
           </div>
@@ -996,7 +1118,7 @@ function renderEdit() {
               <div id="financeRows">${action.financeurs.map(item => financeRow(item)).join('') || financeEmptyState()}</div>
               <button class="btn btn-secondary finance-add" type="button" id="addFinance"><span class="btn-content">+ Ajouter un financeur</span></button>
             </div>
-          </div>
+          </div>`}
         </section>
         </div>
         ${conventionBlocHtml(action.id, state)}
@@ -1005,15 +1127,17 @@ function renderEdit() {
   </div>
   `;
   document.getElementById('cancelEdit').addEventListener('click', closeEdit);
-  document.getElementById('deleteAction').addEventListener('click', () => openDeleteAction(action));
+  // « ?. » : le bouton n'existe pas pour une agence, on ne relie alors rien (et pas d'erreur).
+  document.getElementById('deleteAction')?.addEventListener('click', () => openDeleteAction(action));
   bindConvention(action.id);
   bindRcPro(action);
   focusFirstField(editView);
-  document.getElementById('editBudget').addEventListener('input', updateFinanceSummary);
+  // « ?. » : en consultation, ni le champ Budget ni le bouton d'ajout n'existent.
+  document.getElementById('editBudget')?.addEventListener('input', updateFinanceSummary);
   bindPublicPicker();
   bindStatusEditor();
   bindDatePickers();
-  document.getElementById('addFinance').addEventListener('click', () => {
+  document.getElementById('addFinance')?.addEventListener('click', () => {
     const rows = document.getElementById('financeRows');
     rows.querySelector('.finance-empty')?.remove();
     rows.insertAdjacentHTML('beforeend', financeRow({}));
@@ -1021,6 +1145,45 @@ function renderEdit() {
   });
   document.getElementById('editForm').addEventListener('submit', event => saveEdit(event, action));
   bindFinanceRows();
+}
+
+// Bloc « Financement » en consultation (note docs/ux/profil-agence.md, §3.5, §4 et §5.2) :
+// que du texte et un tableau, aucun champ ni bouton. Les totaux « Finance » et « Reste a
+// financer » sont dans l'en-tete de la carte, ecrit par renderEdit.
+// Les classes finance-row, finance-select, finance-amount et finance-status ne sont pas
+// reprises ici : elles designent les lignes modifiables.
+function financeLectureHtml(action) {
+  // Statut de versement vide : un tiret a l'ecran, une phrase pour les lecteurs d'ecran.
+  const statutVide = '<span aria-hidden="true">—</span><span class="sr-only">Statut de versement non renseigné</span>';
+  // Une ligne par financeur. « item.label » est le meme nom que dans la liste des actions.
+  const lignes = action.financeurs.map(item => `
+          <tr>
+            <th scope="row">${escapeHtml(item.label)}</th>
+            <td>${formatEuro(item.montant)}</td>
+            <td>${item.statutVersement ? escapeHtml(item.statutVersement) : statutVide}</td>
+          </tr>`).join('');
+  // Sans financeur : la phrase habituelle, sans tableau.
+  const financeurs = lignes
+    ? `<table class="finance-lecture">
+        <caption class="sr-only">Financeurs de l'action</caption>
+        <thead>
+          <tr>
+            <th scope="col">Financeur</th>
+            <th scope="col">Montant</th>
+            <th scope="col">Statut de versement</th>
+          </tr>
+        </thead>
+        <tbody>${lignes}
+        </tbody>
+      </table>`
+    : financeEmptyState();
+  return `<div class="finance-open">
+            <div><strong>Budget total :</strong> ${formatEuro(action.budget)}</div>
+            <div><strong>Ouvert au financement :</strong> ${action.ouvertAuFinancement ? 'Oui' : 'Non'}</div>
+          </div>
+          <div class="finance-editor">
+            ${financeurs}
+          </div>`;
 }
 
 function bindStatusEditor() {
@@ -1740,52 +1903,99 @@ function closeEdit() {
   focusAvantFiche = null;
 }
 
-async function saveEdit(event, action) {
-  event.preventDefault();
-  const message = document.getElementById('editMessage');
-  const messageTexte = message.querySelector('.alert-content');
-  const submit = document.getElementById('saveEdit');
-  const publicValues = [...document.querySelectorAll('.public-choice:checked')].map(input => input.value);
-  const rows = [...document.querySelectorAll('.finance-row')].map(row => ({
-    id: Number(row.dataset.cofinancementId || 0),
-    financement: Number(row.querySelector('.finance-select').value || 0),
-    montant: Number(row.querySelector('.finance-amount').value || 0),
-    statutVersement: row.querySelector('.finance-status').dataset.statut || ''
-  })).filter(row => row.financement && row.montant >= 0);
-  const status = document.querySelector('[name="editStatus"]:checked')?.value || '';
+// Texte sans retour a la ligne different d'un systeme a l'autre, ni espaces autour :
+// sert seulement a comparer une saisie avec la valeur deja enregistree.
+function texteCompare(value) {
+  return text(value).replace(/\r\n?/g, '\n');
+}
+
+// Meme usage, pour un champ d'UNE seule ligne (input) : le navigateur y supprime les
+// retours a la ligne. On les retire donc avant de couper les espaces, sinon une valeur
+// enregistree qui en contient paraitrait modifiee alors que personne n'y a touche.
+function texteCompareUneLigne(value) {
+  return text(String(value ?? '').replace(/[\r\n]/g, ''));
+}
+
+// Vrai si l'agence a change au moins un champ qu'elle peut modifier. On compare la
+// saisie avec ce que la fiche affichait a l'ouverture (les valeurs de « action »),
+// pas avec ce qui serait envoye : ainsi un champ non touche n'est jamais compte.
+// « saisie » : voir operationsEnregistrementFiche.
+function ficheAgenceModifiee(action, saisie) {
+  const kind = statusFieldConfig(saisie.statut).kind;
+  const periodeInitiale = kind === 'date' ? dateInputValue(action.date) : kind === 'text' ? action.periodeApprox : '';
+  // Public : l'ordre des cases a cocher ne compte pas.
+  const listeTriee = values => JSON.stringify([...values].sort());
+  // Champs d'une seule ligne (input dans la fiche).
+  const uneLigne = [
+    [saisie.intitule, action.intitule],
+    [saisie.ville, action.ville],
+    [saisie.lieu, action.lieu],
+    [saisie.periode, periodeInitiale]
+  ];
+  // Les autres : commentaire (plusieurs lignes), liste deroulante et cases de statut.
+  const textes = [
+    [saisie.format, action.format],
+    [saisie.commentaire, action.commentaire],
+    [saisie.statut, action.statut]
+  ];
+  // Champs presents seulement si la colonne existe, ou si la raison est affichee.
+  if (saisie.codeMee !== undefined) uneLigne.push([saisie.codeMee, action.codeMee]);
+  if (saisie.colonneRaison && kind === 'reason') textes.push([saisie.raison, action.raison]);
+  const differe = (paires, normaliser) => paires.some(([nouveau, ancien]) => normaliser(nouveau) !== normaliser(ancien));
+  if (differe(uneLigne, texteCompareUneLigne) || differe(textes, texteCompare)) return true;
+  if (Number(saisie.participants || 0) !== Number(action.participants || 0)) return true;
+  if (listeTriee(saisie.publics) !== listeTriee(action.publicChoices)) return true;
+  // Dispositif non affiche (rien de selectionne) : il n'est pas compare.
+  const dispositif = Number(saisie.dispositif || 0);
+  return dispositif > 0 && dispositif !== action.dispositifId;
+}
+
+// Fonction pure (ni page, ni Grist) : construit les operations a envoyer quand on
+// enregistre la fiche d'une action.
+//   action : l'action affichee (format de buildActions) ;
+//   saisie : les valeurs lues dans la page :
+//     {intitule, dispositif, participants, format, ville, lieu, commentaire, publics,
+//      statut, periode, raison, colonneRaison (vrai si la colonne existe),
+//      codeMee (absent si la colonne n'existe pas),
+//      agence, budget, ouvertAuFinancement, financements (absents pour une agence)}
+//   profil : state.personne.profil.
+// Renvoie la liste pour applyUserActions. Liste vide = rien a envoyer (agence qui
+// n'a rien change).
+function operationsEnregistrementFiche(action, saisie, profil) {
+  const estAgence = profil === PROFIL_AGENCE;
+  if (estAgence && !ficheAgenceModifiee(action, saisie)) return [];
+  const status = saisie.statut;
   const statusConfig = statusFieldConfig(status);
-  const periodInput = document.querySelector('.status-period:not(.is-hidden) .edit-status-period');
-  const periodValue = periodInput ? readPeriodValue(periodInput).trim() : '';
-  // « Non retenu » sans raison : rien n'est envoyé à Grist.
-  const raisonSelect = document.getElementById('editRaisonRefus');
-  const raison = raisonSelect ? raisonSelect.value.trim() : '';
-  const raisonManquante = raisonProblem(status, raison);
-  markRaisonProblem(raisonManquante);
-  if (raisonManquante) {
-    messageTexte.textContent = "La raison du refus est obligatoire pour le statut « Non retenue ».";
-    message.classList.remove('is-hidden');
-    if (raisonSelect) raisonSelect.focus();
-    return;
-  }
+  const periodValue = saisie.periode;
   const actionUpdate = {
-    Intitule: document.getElementById('editTitle').value.trim(),
-    Dispositif: Number(document.getElementById('editDispositif').value || 0),
-    Jauge: Number(document.getElementById('editParticipants').value || 0),
-    Format: document.getElementById('editFormat').value,
-    Ville: document.getElementById('editVille').value.trim(),
-    Lieu: document.getElementById('editLieu').value.trim(),
-    Commentaire: document.getElementById('editCommentaire').value.trim(),
-    Public: ['L', ...publicValues],
-    Agence: Number(document.getElementById('editAgency').value || 0),
+    Intitule: saisie.intitule.trim(),
+    Dispositif: Number(saisie.dispositif || 0),
+    Jauge: Number(saisie.participants || 0),
+    Format: saisie.format,
+    Ville: saisie.ville.trim(),
+    Lieu: saisie.lieu.trim(),
+    Commentaire: saisie.commentaire.trim(),
+    Public: ['L', ...saisie.publics],
+    Agence: Number(saisie.agence || 0),
     Statut: status,
     Date: statusConfig.kind === 'date' && periodValue ? Math.floor(new Date(`${periodValue}T00:00:00`).getTime() / 1000) : null,
     Periode_approx: statusConfig.kind === 'text' ? periodValue : '',
-    Budget: Number(document.getElementById('editBudget').value || 0),
-    Ouvert_au_financement: document.getElementById('editOpenToFunding').checked
+    Budget: Number(saisie.budget || 0),
+    Ouvert_au_financement: saisie.ouvertAuFinancement
   };
-  if (hasCodeMee()) actionUpdate.Code_MEE = document.getElementById('editCodeMee').value.trim();
+  if (saisie.codeMee !== undefined) actionUpdate.Code_MEE = saisie.codeMee.trim();
   // La raison n'est gardée que pour « Non retenu » ; pour tout autre statut elle est effacée.
-  if (hasRaisonColumn()) actionUpdate.Raison_du_refus = isNonRetenu(status) ? raison : '';
+  if (saisie.colonneRaison) actionUpdate.Raison_du_refus = isNonRetenu(status) ? saisie.raison : '';
+
+  if (estAgence) {
+    CHAMPS_JAMAIS_ENVOYES_AGENCE.forEach(champ => delete actionUpdate[champ]);
+    // Dispositif non affiche : on ne l'envoie pas, pour ne pas l'effacer.
+    if (!actionUpdate.Dispositif) delete actionUpdate.Dispositif;
+    // Aucune operation sur Cofinancements.
+    return [['UpdateRecord', 'Actions', action.id, actionUpdate]];
+  }
+
+  const rows = saisie.financements;
   const currentIds = new Set(action.financeurs.map(item => item.id));
   const usedIds = new Set(rows.filter(row => row.id).map(row => row.id));
   const userActions = [['UpdateRecord', 'Actions', action.id, actionUpdate]];
@@ -1795,6 +2005,62 @@ async function saveEdit(event, action) {
     else userActions.push(['AddRecord', 'Cofinancements', null, fields]);
   });
   action.financeurs.filter(item => !usedIds.has(item.id)).forEach(item => userActions.push(['RemoveRecord', 'Cofinancements', item.id]));
+  return userActions;
+}
+
+async function saveEdit(event, action) {
+  event.preventDefault();
+  const message = document.getElementById('editMessage');
+  const messageTexte = message.querySelector('.alert-content');
+  const submit = document.getElementById('saveEdit');
+  const profil = state.personne.profil;
+  const estAgence = profil === PROFIL_AGENCE;
+  const periodInput = document.querySelector('.status-period:not(.is-hidden) .edit-status-period');
+  const raisonSelect = document.getElementById('editRaisonRefus');
+  const dispositifSelect = document.getElementById('editDispositif');
+  // Les valeurs de la page. On ne lit que ce qui sera envoyé.
+  const saisie = {
+    intitule: document.getElementById('editTitle').value,
+    // Pour une agence, le champ Dispositif peut ne pas être là.
+    dispositif: estAgence && !dispositifSelect ? '' : dispositifSelect.value,
+    participants: document.getElementById('editParticipants').value,
+    format: document.getElementById('editFormat').value,
+    ville: document.getElementById('editVille').value,
+    lieu: document.getElementById('editLieu').value,
+    commentaire: document.getElementById('editCommentaire').value,
+    publics: [...document.querySelectorAll('.public-choice:checked')].map(input => input.value),
+    statut: document.querySelector('[name="editStatus"]:checked')?.value || '',
+    periode: periodInput ? readPeriodValue(periodInput).trim() : '',
+    raison: raisonSelect ? raisonSelect.value.trim() : '',
+    colonneRaison: hasRaisonColumn()
+  };
+  if (hasCodeMee()) saisie.codeMee = document.getElementById('editCodeMee').value;
+  if (!estAgence) {
+    saisie.agence = document.getElementById('editAgency').value;
+    saisie.budget = document.getElementById('editBudget').value;
+    saisie.ouvertAuFinancement = document.getElementById('editOpenToFunding').checked;
+    saisie.financements = [...document.querySelectorAll('.finance-row')].map(row => ({
+      id: Number(row.dataset.cofinancementId || 0),
+      financement: Number(row.querySelector('.finance-select').value || 0),
+      montant: Number(row.querySelector('.finance-amount').value || 0),
+      statutVersement: row.querySelector('.finance-status').dataset.statut || ''
+    })).filter(row => row.financement && row.montant >= 0);
+  }
+  const userActions = operationsEnregistrementFiche(action, saisie, profil);
+  // Rien de changé : on referme la fiche sans rien envoyer.
+  if (!userActions.length) {
+    closeEdit();
+    return;
+  }
+  // « Non retenu » sans raison : rien n'est envoyé à Grist.
+  const raisonManquante = raisonProblem(saisie.statut, saisie.raison);
+  markRaisonProblem(raisonManquante);
+  if (raisonManquante) {
+    messageTexte.textContent = "La raison du refus est obligatoire pour le statut « Non retenue ».";
+    message.classList.remove('is-hidden');
+    if (raisonSelect) raisonSelect.focus();
+    return;
+  }
   try {
     submit.disabled = true;
     message.classList.add('is-hidden');
@@ -1933,7 +2199,55 @@ const ADD_ACTION_FIELDS = [
   {key: 'club', id: 'addActionClub', message: 'Choisissez un club.'}
 ];
 
+// Fenêtre « Ajout impossible » (compte d'agence seulement) : son titre et ses messages.
+const AJOUT_IMPOSSIBLE_TITRE = 'Ajout impossible';
+const AJOUT_IMPOSSIBLE_AGENCE_INCONNUE = "Votre compte n'est pas rattaché à une agence. Contactez l'équipe du tableau de bord.";
+const AJOUT_IMPOSSIBLE_AUCUN_CLUB = "Aucun club n'est rattaché à votre agence : vous ne pouvez pas ajouter d'action pour le moment. Contactez l'équipe du tableau de bord pour faire vérifier le rattachement des clubs.";
+const AJOUT_IMPOSSIBLE_CLUBS_ILLISIBLES = "La liste des clubs n'a pas pu être chargée. Rechargez la page. Si le problème continue, contactez l'équipe du tableau de bord.";
+
 let focusAvantAjout = null;
+
+// Rappel de l'agence en haut de la fenêtre d'ajout : du texte, pas un champ.
+// Rend un texte vide pour tous les autres profils : leur fenêtre ne change pas.
+function addActionAgenceHtml() {
+  if (state.personne.profil !== PROFIL_AGENCE) return '';
+  const agence = (state.raw.Agences || []).find(item => item.id === state.personne.agenceId) || {};
+  const libelle = agence.Libelle_agence || agence.Code_Aurore || 'non renseignée';
+  return `<div class="agency-summary"><div><strong>Agence :</strong> <span>${escapeHtml(libelle)}</span></div></div>`;
+}
+
+// Dit si le formulaire d'ajout doit être remplacé par la fenêtre « Ajout impossible » :
+// rend le message à afficher, ou un texte vide quand le formulaire s'ouvre normalement.
+// Seul un compte d'agence peut recevoir un message.
+function messageAjoutImpossible() {
+  if (state.personne.profil !== PROFIL_AGENCE) return '';
+  const agenceId = state.personne.agenceId;
+  // Agence sans identifiant connu : message propre à ce cas.
+  if (!Number.isInteger(agenceId) || agenceId <= 0) return AJOUT_IMPOSSIBLE_AGENCE_INCONNUE;
+  if (state.tablesRefusees.includes(TABLE_CLUBS)) return AJOUT_IMPOSSIBLE_CLUBS_ILLISIBLES;
+  // Même critère que la liste déroulante : un club sans nom n'y est pas proposé.
+  const unClub = (state.raw.Structures || []).some(club => club.Nom);
+  return unClub ? '' : AJOUT_IMPOSSIBLE_AUCUN_CLUB;
+}
+
+// La fenêtre sans formulaire : un titre, le message et un seul bouton « Fermer ».
+// Le bouton garde l'identifiant « cancelAddAction » : il ferme comme « Annuler ».
+function addActionImpossibleHtml(message) {
+  return `<div class="modal-backdrop fade show"></div>
+  <div class="modal fade show" id="addActionDialog" role="alertdialog" aria-modal="true" aria-labelledby="addActionTitle" aria-describedby="addActionText" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title" id="addActionTitle">${AJOUT_IMPOSSIBLE_TITRE}</h2></div>
+        <div class="modal-body">
+          <p id="addActionText">${escapeHtml(message)}</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" id="cancelAddAction"><span class="btn-content">Fermer</span></button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
 
 function addActionField(field, label, control) {
   return `<div class="edit-field"><label class="form-label" for="${field.id}">${label}<span class="required">&nbsp;*</span></label>${control}<div class="invalid-feedback" id="${field.id}Error">${escapeHtml(field.message)}</div></div>`;
@@ -1950,8 +2264,8 @@ function addActionModalHtml() {
         <div class="modal-header"><h2 class="modal-title" id="addActionTitle">Ajout d'une action</h2></div>
         <div class="modal-body">
           <div class="alert alert-error is-hidden" id="addActionMessage" role="alert" aria-live="assertive"><p class="alert-content"></p></div>
-          <div class="add-action-fields">
-            ${addActionField(nom, "Nom de l'action", `<input class="form-control" id="${nom.id}" name="${nom.id}" required aria-describedby="${nom.id}Error" autocomplete="off">`)}
+          <div class="add-action-fields">${addActionAgenceHtml()}
+            ${addActionField(nom,"Nom de l'action", `<input class="form-control" id="${nom.id}" name="${nom.id}" required aria-describedby="${nom.id}Error" autocomplete="off">`)}
             ${addActionField(dispositif, 'Dispositif', `<select class="form-control" id="${dispositif.id}" name="${dispositif.id}" required aria-describedby="${dispositif.id}Error">${dispositifs}</select>`)}
             ${addActionField(club, 'Club', `<select class="form-control" id="${club.id}" name="${club.id}" required aria-describedby="${club.id}Error">${clubs}</select>`)}
           </div>
@@ -1983,13 +2297,24 @@ function addActionProblems(values) {
   });
 }
 
-function newActionFields(values) {
-  return {
+// Fonction pure (ni page, ni Grist) : construit les champs d'une nouvelle action.
+//   values : la saisie de la fenetre {nom, dispositif, club} ;
+//   profil : state.personne.profil ;
+//   agenceId : state.personne.agenceId.
+// Renvoie les champs a envoyer. Pour une agence, Agence est ajoutee a ces champs,
+// pour etre ecrite dans la meme creation. Si la personne est une agence dont
+// l'identifiant n'est pas connu, renvoie {agenceInconnue: true} : rien a envoyer.
+function newActionFields(values, profil, agenceId) {
+  const fields = {
     Intitule: String(values.nom).trim(),
     Dispositif: Number(values.dispositif),
     Club: Number(values.club),
     Statut: 'A confirmer'
   };
+  if (profil !== PROFIL_AGENCE) return fields;
+  // agenceId vaut PERSONNE_INCONNU (un texte) quand l'agence n'est pas connue.
+  if (!Number.isInteger(agenceId) || agenceId <= 0) return {agenceInconnue: true};
+  return {...fields, Agence: agenceId};
 }
 
 function markAddActionProblems(problems) {
@@ -2012,12 +2337,21 @@ function openAddAction() {
   const host = document.getElementById('addActionModal');
   focusAvantAjout = document.activeElement;
   state.addActionOpen = true;
-  host.innerHTML = addActionModalHtml();
+  const impossible = messageAjoutImpossible();
+  host.innerHTML = impossible ? addActionImpossibleHtml(impossible) : addActionModalHtml();
   document.body.classList.add('modal-open');
-  document.getElementById('addActionForm').addEventListener('submit', submitAddAction);
+  // « ?. » : la fenêtre « Ajout impossible » n'a ni formulaire ni champ « Nom ».
+  if (!impossible) document.getElementById('addActionForm')?.addEventListener('submit', submitAddAction);
   document.getElementById('cancelAddAction').addEventListener('click', closeAddAction);
   host.addEventListener('keydown', keepFocusInAddAction);
-  document.getElementById('addActionName').focus();
+  if (impossible) {
+    // Certains navigateurs (Safari) ne donnent pas le focus à un bouton cliqué : on
+    // désigne nous-mêmes le bouton qui devra le reprendre à la fermeture.
+    focusAvantAjout = document.getElementById('addActionBtn');
+    document.getElementById('cancelAddAction').focus();
+  } else {
+    document.getElementById('addActionName')?.focus();
+  }
   requestResize();
 }
 
@@ -2065,12 +2399,15 @@ async function submitAddAction(event) {
     document.getElementById(problems[0].id).focus();
     return;
   }
+  const fields = newActionFields(values, state.personne.profil, state.personne.agenceId);
+  // Agence sans identifiant connu : rien n'est envoye a Grist.
+  if (fields.agenceInconnue) return;
   const submit = document.getElementById('submitAddAction');
   const message = document.getElementById('addActionMessage');
   try {
     submit.disabled = true;
     message.classList.add('is-hidden');
-    const result = await grist.docApi.applyUserActions([['AddRecord', 'Actions', null, newActionFields(values)]]);
+    const result = await grist.docApi.applyUserActions([['AddRecord', 'Actions', null, fields]]);
     const newId = Number(result && result.retValues && result.retValues[0]);
     closeAddAction();
     await load();
@@ -2442,11 +2779,11 @@ function exportCsv(actions) {
     action.financeurs.map(item => `${item.label}: ${Math.round(item.montant)}`).join(' | '),
     isNonRetenu(action.statut) ? action.raison : ''
   ]);
-  // Protection contre l'injection de formule : Excel interprète comme une formule
-  // toute cellule TEXTE qui commence par =, +, - ou @. On la préfixe d'une apostrophe
-  // pour qu'elle soit lue comme du texte. Les nombres (type number) ne sont pas touchés,
-  // donc un montant négatif reste un vrai nombre négatif.
-  const protegerCellule = cell => (typeof cell === 'string' && /^[=+\-@]/.test(cell)) ? `'${cell}` : cell;
+  // Protection contre l'interprétation d'une cellule comme formule par un tableur : une
+  // cellule TEXTE qui commence par un caractère de CSV_PREMIERS_CARACTERES_NEUTRALISES
+  // (en tête du fichier) est préfixée d'une apostrophe, pour être lue comme du texte.
+  // Les nombres (type number) ne sont pas touchés : un montant négatif reste un nombre.
+  const protegerCellule = cell => (typeof cell === 'string' && CSV_PREMIERS_CARACTERES_NEUTRALISES.includes(cell.charAt(0))) ? `'${cell}` : cell;
   const csv = [header, ...lines].map(row => row.map(cell => `"${String(protegerCellule(cell) ?? '').replaceAll('"', '""')}"`).join(';')).join('\n');
   const blob = new Blob(['﻿' + csv], {type: 'text/csv;charset=utf-8'});
   const url = URL.createObjectURL(blob);
